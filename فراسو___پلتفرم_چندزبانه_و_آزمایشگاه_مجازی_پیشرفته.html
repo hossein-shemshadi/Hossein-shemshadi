@@ -1,0 +1,3055 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="neon_noir">
+  <title>فراسو | فراتر از دانسته‌ها — پلتفرم علمی، آموزشی و آزمایشگاه مجازی</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Neon Noir base tokens */
+      --background: #0a0a12;
+      --surface-container-low: #111118;
+      --surface-container: #141422;
+      --surface-container-high: #1e1e30;
+
+      --on-surface: #e8e0f0;
+      --on-surface-variant: #a098b0;
+
+      --outline: #5a5068;
+      --outline-variant: #302840;
+
+      --primary: #ff2d78;
+      --on-primary: #1a0010;
+      --primary-container: #b3004e;
+      --on-primary-container: #ffe0ec;
+      --secondary: #00ffcc;
+      --tertiary: #ffe04a;
+      --error: #ff4444;
+      --on-error: #1a0000;
+
+      --data-1: #ff2d78;
+      --data-2: #00ffcc;
+      --data-3: #ffe04a;
+      --data-4: #b388ff;
+      --data-context: #6e6680;
+
+      /* 2. Farasoo bilingual & dual-tone glass customizations */
+      --font-headline: 'Vazirmatn', 'Sora', sans-serif;
+      --font-body: 'Vazirmatn', 'Inter', sans-serif;
+      --font-label: 'Vazirmatn', 'Space Mono', monospace;
+      --font-mono: 'Space Mono', monospace;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 1rem;
+
+      --glow-text: 0 0 10px currentColor;
+      --glow-primary: 0 0 18px color-mix(in srgb, var(--primary) 42%, transparent);
+      --glow-secondary: 0 0 18px color-mix(in srgb, var(--secondary) 38%, transparent);
+      --glow-dual: 0 0 26px color-mix(in srgb, var(--primary) 24%, transparent), 0 0 38px color-mix(in srgb, var(--secondary) 18%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 62%, transparent);
+      --neon-inset: inset 0 0 16px color-mix(in srgb, var(--secondary) 8%, transparent), inset 0 0 14px color-mix(in srgb, var(--primary) 8%, transparent);
+      --glow-line: drop-shadow(0 0 5px currentColor);
+      --scanlines: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--on-surface) 2.5%, transparent) 3px 4px);
+
+      --glass-bg: color-mix(in srgb, var(--surface-container) 70%, transparent);
+      --glass-bg-low: color-mix(in srgb, var(--surface-container-low) 78%, transparent);
+      --glass-bg-high: color-mix(in srgb, var(--surface-container-high) 82%, transparent);
+      --dual-border-pink-cyan: linear-gradient(135deg, color-mix(in srgb, var(--primary) 85%, transparent), color-mix(in srgb, var(--secondary) 85%, transparent));
+      --dual-border-cyan-violet: linear-gradient(135deg, color-mix(in srgb, var(--secondary) 85%, transparent), color-mix(in srgb, var(--data-4) 85%, transparent));
+      --dual-border-pink-gold: linear-gradient(135deg, color-mix(in srgb, var(--primary) 85%, transparent), color-mix(in srgb, var(--tertiary) 85%, transparent));
+      --dual-border-violet-pink: linear-gradient(135deg, color-mix(in srgb, var(--data-4) 85%, transparent), color-mix(in srgb, var(--primary) 85%, transparent));
+      --dual-tint-pink: color-mix(in srgb, var(--primary) 12%, transparent);
+      --dual-tint-cyan: color-mix(in srgb, var(--secondary) 12%, transparent);
+      --dual-tint-violet: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --backdrop-dim: color-mix(in srgb, var(--background) 82%, transparent);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #00ffcc;
+      --warning: #ffe04a;
+      --focus: #00ffcc;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.4vw, 4.1rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.84rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus Ring Accessibility */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Fixed 3D Snowfall Particle Canvas */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .scanline-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background-image: var(--scanlines);
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    /* Main Content Container */
+    .site-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-3xl);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dual-Tone Glowing Glassmorphic Card */
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--neon-inset);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: var(--dual-border-pink-cyan);
+      -webkit-mask: linear-gradient(var(--on-surface) 0 0) content-box, linear-gradient(var(--on-surface) 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(var(--on-surface) 0 0) content-box, linear-gradient(var(--on-surface) 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .glass-card.tone-cyan-violet::before { background: var(--dual-border-cyan-violet); }
+    .glass-card.tone-pink-gold::before { background: var(--dual-border-pink-gold); }
+    .glass-card.tone-violet-pink::before { background: var(--dual-border-violet-pink); }
+
+    .glass-card.is-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--neon-inset), var(--glow-dual);
+      background: var(--glass-bg-high);
+    }
+
+    /* Typography Helpers */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      letter-spacing: 0;
+      margin: 0 0 var(--space-sm) 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    html[dir="ltr"] .kicker,
+    html[dir="ltr"] .mono-label {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .section-lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .neon-accent-pink { color: var(--primary); text-shadow: var(--glow-text); }
+    .neon-accent-cyan { color: var(--secondary); text-shadow: var(--glow-text); }
+    .neon-accent-gold { color: var(--tertiary); text-shadow: var(--glow-text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: var(--glass-bg);
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      border-color: color-mix(in srgb, var(--primary) 65%, transparent);
+      color: var(--on-primary-container);
+      background: var(--dual-tint-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .btn-secondary {
+      border-color: color-mix(in srgb, var(--secondary) 60%, transparent);
+      color: var(--secondary);
+      background: var(--dual-tint-cyan);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .btn-ghost {
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+      background: var(--glass-bg-low);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--outline);
+      background: var(--glass-bg-high);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.85rem;
+    }
+
+    /* Header Navigation (static per design_foundation) */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .brand-monogram {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      border-radius: var(--rounded);
+      background: var(--glass-bg-high);
+      position: relative;
+    }
+    .brand-monogram::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: var(--dual-border-pink-cyan);
+      -webkit-mask: linear-gradient(var(--on-surface) 0 0) content-box, linear-gradient(var(--on-surface) 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(var(--on-surface) 0 0) content-box, linear-gradient(var(--on-surface) 0 0);
+      mask-composite: exclude;
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--on-surface);
+      display: block;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--secondary);
+      background: var(--dual-tint-cyan);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Language Selector */
+    .lang-toggle {
+      display: inline-flex;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--glass-bg-low);
+      overflow: hidden;
+      min-height: 44px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lang-btn.is-active {
+      background: var(--dual-tint-cyan);
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+    }
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--space-xl);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .hero-lead {
+      font-size: clamp(1.05rem, 1rem + 0.3vw, 1.22rem);
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .hero-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+    .pillar-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid color-mix(in srgb, var(--secondary) 38%, transparent);
+      background: var(--glass-bg-low);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    /* Hero Telemetry / Atmosphere Panel */
+    .hero-aside {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .telemetry-tile {
+      background: var(--glass-bg-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .telemetry-val {
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      margin-top: var(--space-xs);
+    }
+    .particle-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+
+    /* Adaptive Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Academy Cards */
+    .academy-symbol {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 700;
+      border-radius: var(--rounded);
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      background: var(--dual-tint-pink);
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+      margin-bottom: var(--space-md);
+    }
+    .academy-card.tone-cyan-violet .academy-symbol {
+      border-color: color-mix(in srgb, var(--secondary) 45%, transparent);
+      background: var(--dual-tint-cyan);
+      color: var(--secondary);
+    }
+    .academy-card.tone-pink-gold .academy-symbol {
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+      background: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      color: var(--tertiary);
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .card-desc {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+      font-size: 0.96rem;
+    }
+    .syllabus-drawer {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: none;
+    }
+    .syllabus-drawer.is-open { display: block; }
+    .syllabus-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 var(--space-md) 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .syllabus-list li {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Virtual Lab Workspace */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .lab-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--glass-bg-low);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .lab-tab:hover {
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .lab-tab.is-active {
+      color: var(--secondary);
+      border-color: var(--secondary);
+      background: var(--dual-tint-cyan);
+      box-shadow: var(--glow-secondary);
+    }
+
+    .lab-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .lab-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+    }
+    #lab-canvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+    }
+    .lab-hud-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .hud-metric {
+      background: var(--glass-bg-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .hud-metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+      margin-top: var(--space-xs);
+    }
+
+    .lab-controls {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .control-val-badge {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--secondary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid color-mix(in srgb, var(--secondary) 35%, transparent);
+      background: var(--dual-tint-cyan);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 28px;
+    }
+    select.styled-select,
+    input.styled-input,
+    textarea.styled-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select.styled-select:focus,
+    input.styled-input:focus,
+    textarea.styled-input:focus {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      outline: none;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Media & Community */
+    .media-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+    .badge-neon {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+      color: var(--tertiary);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .article-full {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .article-full.is-open { display: block; }
+
+    /* Community Idea Board */
+    .community-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .idea-item {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--glass-bg-low);
+    }
+    .ideas-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Account Management Section */
+    .account-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+    }
+    .saved-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .saved-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--glass-bg-low);
+    }
+
+    /* Auth Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--backdrop-dim);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-dialog {
+      width: 100%;
+      max-width: 460px;
+    }
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .inline-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.88rem;
+      display: none;
+    }
+    .inline-feedback.is-error {
+      display: block;
+      border: 1px solid var(--error);
+      background: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--on-surface);
+    }
+    .inline-feedback.is-success {
+      display: block;
+      border: 1px solid var(--positive);
+      background: var(--dual-tint-cyan);
+      color: var(--secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+    }
+
+    /* Container Queries & Responsive Breakpoints */
+    .card-wrapper { container-type: inline-size; }
+    @media (max-width: 900px) {
+      .hero-section,
+      .lab-workspace,
+      .community-split,
+      .account-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .site-shell { padding: var(--space-sm) var(--space-md) var(--space-2xl); }
+      .page-grid { grid-template-columns: 1fr; gap: var(--space-xl); }
+      .hero-main { padding: var(--space-lg); }
+      .lab-hud-strip { grid-template-columns: 1fr; }
+      .telemetry-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <div class="site-shell">
+    <!-- Top Header -->
+    <header class="top-header glass-card">
+      <div class="brand-lockup">
+        <div class="brand-monogram" aria-hidden="true">ف</div>
+        <div>
+          <span class="brand-name" data-i18n="brandName">فراسو | FARASOO</span>
+          <span class="brand-sub" data-i18n="brandSub">فراتر از دانسته‌ها — دانش، فراتر از مرزها</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="پیمایش اصلی">
+        <a href="#academy" class="nav-link" data-i18n="navAcademy">آکادمی فراسو</a>
+        <a href="#labs" class="nav-link" data-i18n="navLabs">آزمایشگاه مجازی</a>
+        <a href="#media" class="nav-link" data-i18n="navMedia">رسانه فراسو</a>
+        <a href="#community" class="nav-link" data-i18n="navCommunity">ذهن‌های پرسشگر</a>
+        <a href="#account" class="nav-link" data-i18n="navAccount">حساب کاربری</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="انتخاب زبان">
+          <button type="button" id="btn-lang-fa" class="lang-btn is-active" onclick="setLanguage('fa')">فارسی</button>
+          <button type="button" id="btn-lang-en" class="lang-btn" onclick="setLanguage('en')">English</button>
+        </div>
+        <button type="button" id="btn-auth-header" class="btn btn-primary btn-sm" onclick="openAuthModal('login')">
+          <i data-lucide="user-circle" width="16" height="16" aria-hidden="true"></i>
+          <span id="header-auth-label" data-i18n="authButton">ورود / عضویت</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-grid">
+      <!-- Hero Section -->
+      <section class="hero-section" aria-labelledby="hero-heading">
+        <div class="glass-card hero-main is-interactive">
+          <p class="kicker">
+            <i data-lucide="sparkles" width="15" height="15" aria-hidden="true"></i>
+            <span data-i18n="heroKicker">دانش، فراتر از مرزها</span>
+          </p>
+          <h1 id="hero-heading" class="hero-title" data-i18n="heroTitle">آینده را از فراسو ببین.</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            فراسو یک پلتفرم علمی، خبری و آموزشی برای کشف ایده‌ها، یادگیری عمیق و دنبال‌کردن تازه‌ترین اتفاقات دنیای علم و فناوری است.
+          </p>
+          <div class="hero-pillars">
+            <span class="pillar-tag"><i data-lucide="atom" width="14" height="14" aria-hidden="true"></i><span data-i18n="pillarScience">علم و فناوری</span></span>
+            <span class="pillar-tag"><i data-lucide="cpu" width="14" height="14" aria-hidden="true"></i><span data-i18n="pillarSmart">یادگیری هوشمند</span></span>
+            <span class="pillar-tag"><i data-lucide="globe" width="14" height="14" aria-hidden="true"></i><span data-i18n="pillarGlobal">نگاه جهانی</span></span>
+          </div>
+          <div class="hero-ctas">
+            <a href="#academy" class="btn btn-primary">
+              <i data-lucide="graduation-cap" width="18" height="18" aria-hidden="true"></i>
+              <span data-i18n="ctaAcademy">ورود به آکادمی</span>
+            </a>
+            <a href="#labs" class="btn btn-secondary">
+              <i data-lucide="flask-conical" width="18" height="18" aria-hidden="true"></i>
+              <span data-i18n="ctaLabs">آزمایشگاه مجازی</span>
+            </a>
+            <a href="#media" class="btn btn-ghost">
+              <i data-lucide="newspaper" width="18" height="18" aria-hidden="true"></i>
+              <span data-i18n="ctaNews">تازه‌های فراسو</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="glass-card tone-cyan-violet hero-aside">
+          <div>
+            <p class="kicker">
+              <i data-lucide="radar" width="15" height="15" aria-hidden="true"></i>
+              <span data-i18n="asideKicker">فضای شبیه‌سازی سه‌بعدی</span>
+            </p>
+            <h2 class="card-title" data-i18n="asideTitle">اقلیم یادگیری تعاملی فراسو</h2>
+            <p class="card-desc" data-i18n="asideDesc">
+              تجربه محیطی پویا با ذرات سه‌بعدی برفی و گرادیان‌های نئونی که با حرکت نشانگر شما واکنش نشان می‌دهند.
+            </p>
+            <div class="telemetry-grid">
+              <div class="telemetry-tile">
+                <div class="mono-label" data-i18n="statLabs">آزمایشگاه فعال</div>
+                <div class="telemetry-val mono-num">06</div>
+              </div>
+              <div class="telemetry-tile">
+                <div class="mono-label" data-i18n="statCourses">رشته‌های آکادمی</div>
+                <div class="telemetry-val mono-num">03</div>
+              </div>
+              <div class="telemetry-tile">
+                <div class="mono-label" data-i18n="statEnrolled">دوره‌های من</div>
+                <div class="telemetry-val mono-num" id="stat-enrolled-count">00</div>
+              </div>
+              <div class="telemetry-tile">
+                <div class="mono-label" data-i18n="statSaved">آزمایش‌های ذخیره</div>
+                <div class="telemetry-val mono-num" id="stat-saved-count">00</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="particle-controls">
+            <span class="mono-label" data-i18n="snowControlLabel">تنظیم ذرات برفی سه‌بعدی</span>
+            <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-snow-density" onclick="cycleSnowDensity()">
+                <i data-lucide="snowflake" width="14" height="14" aria-hidden="true"></i>
+                <span id="snow-density-label" data-i18n="snowMedium">تراکم: متعادل</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-snow-toggle" onclick="toggleSnowMotion()">
+                <i data-lucide="pause" width="14" height="14" aria-hidden="true"></i>
+                <span id="snow-toggle-label" data-i18n="snowPause">توقف حرکت</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Section 1: Farasoo Academy -->
+      <section id="academy" aria-labelledby="academy-heading">
+        <div class="section-header">
+          <div>
+            <p class="kicker" data-i18n="academyKicker">آموزش ساختارمند و پویا</p>
+            <h2 id="academy-heading" class="section-title" data-i18n="academyTitle">آکادمی فراسو</h2>
+            <p class="section-lede" data-i18n="academyLede">یادگیری را به تجربه‌ای پویا تبدیل کن.</p>
+          </div>
+        </div>
+
+        <div class="card-grid" id="academy-grid"></div>
+      </section>
+
+      <!-- Section 2: Interactive Virtual Labs (6 Disciplines) -->
+      <section id="labs" aria-labelledby="labs-heading">
+        <div class="section-header">
+          <div>
+            <p class="kicker" data-i18n="labsKicker">آزمایش، مشاهده و کشف مستقیم</p>
+            <h2 id="labs-heading" class="section-title" data-i18n="labsTitle">آزمایشگاه مجازی فراسو</h2>
+            <p class="section-lede" data-i18n="labsLede">فضایی برای تجربه، پرسش و آزمودن ایده‌های علمی در شش شاخه بنیادین دانش.</p>
+          </div>
+        </div>
+
+        <div class="lab-tabs" role="tablist" aria-label="انتخاب آزمایشگاه علمی">
+          <button type="button" class="lab-tab is-active" data-lab="physics" onclick="selectLab('physics')">
+            <i data-lucide="orbit" width="16" height="16" aria-hidden="true"></i>
+            <span data-i18n="labPhysics">فیزیک</span>
+          </button>
+          <button type="button" class="lab-tab" data-lab="chemistry" onclick="selectLab('chemistry')">
+            <i data-lucide="flask-conical" width="16" height="16" aria-hidden="true"></i>
+            <span data-i18n="labChemistry">شیمی</span>
+          </button>
+          <button type="button" class="lab-tab" data-lab="biology" onclick="selectLab('biology')">
+            <i data-lucide="dna" width="16" height="16" aria-hidden="true"></i>
+            <span data-i18n="labBiology">زیست‌شناسی</span>
+          </button>
+          <button type="button" class="lab-tab" data-lab="math" onclick="selectLab('math')">
+            <i data-lucide="sigma" width="16" height="16" aria-hidden="true"></i>
+            <span data-i18n="labMath">ریاضیات</span>
+          </button>
+          <button type="button" class="lab-tab" data-lab="astronomy" onclick="selectLab('astronomy')">
+            <i data-lucide="sun" width="16" height="16" aria-hidden="true"></i>
+            <span data-i18n="labAstronomy">نجوم</span>
+          </button>
+          <button type="button" class="lab-tab" data-lab="cs" onclick="selectLab('cs')">
+            <i data-lucide="binary" width="16" height="16" aria-hidden="true"></i>
+            <span data-i18n="labCS">علوم کامپیوتر</span>
+          </button>
+        </div>
+
+        <div class="lab-workspace">
+          <div class="glass-card tone-cyan-violet lab-stage">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <div>
+                <h3 id="lab-active-title" class="card-title" style="margin-bottom: 2px;">شبیه‌ساز موج هارمونیک و آونگ</h3>
+                <p id="lab-active-subtitle" class="mono-label" style="margin: 0;">تغییر گرانش و فرکانس برای مشاهده رفتار موجی و انرژی مکانیکی</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="resetCurrentLab()">
+                <i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i>
+                <span data-i18n="labReset">بازنشانی</span>
+              </button>
+            </div>
+
+            <div class="lab-canvas-wrap">
+              <canvas id="lab-canvas"></canvas>
+            </div>
+
+            <div class="lab-hud-strip" id="lab-hud"></div>
+          </div>
+
+          <div class="glass-card tone-pink-gold lab-controls">
+            <div>
+              <p class="kicker" data-i18n="labParamsTitle">متغیرهای آزمایش</p>
+              <div id="lab-controls-body"></div>
+            </div>
+
+            <div>
+              <div style="margin-bottom: var(--space-md);">
+                <label for="lab-note-input" class="field-label" data-i18n="labNoteLabel">یادداشت علمی شما از این آزمایش</label>
+                <input type="text" id="lab-note-input" class="styled-input" placeholder="" autocomplete="off">
+              </div>
+              <button type="button" class="btn btn-primary" style="width: 100%;" onclick="saveLabSnapshot()">
+                <i data-lucide="bookmark-plus" width="16" height="16" aria-hidden="true"></i>
+                <span data-i18n="labSaveBtn">ذخیره آزمایش در حساب کاربری</span>
+              </button>
+              <div id="lab-save-feedback" class="inline-feedback"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Farasoo Media -->
+      <section id="media" aria-labelledby="media-heading">
+        <div class="section-header">
+          <div>
+            <p class="kicker" data-i18n="mediaKicker">پرونده‌ها و روایت‌های تحلیلی</p>
+            <h2 id="media-heading" class="section-title" data-i18n="mediaTitle">رسانه فراسو</h2>
+            <p class="section-lede" data-i18n="mediaLede">نگاهی کنجکاو به اتفاقات علم، فناوری و جهان.</p>
+          </div>
+        </div>
+
+        <div class="card-grid" id="media-grid"></div>
+      </section>
+
+      <!-- Section 4: Curious Minds & Community -->
+      <section id="community" aria-labelledby="community-heading">
+        <div class="section-header">
+          <div>
+            <p class="kicker" data-i18n="communityKicker">یک خانه دیجیتال برای آینده</p>
+            <h2 id="community-heading" class="section-title" data-i18n="communityTitle">فراسو، برای ذهن‌های پرسشگر</h2>
+            <p class="section-lede" data-i18n="communityLede">یک خانه دیجیتال برای دانش‌آموزان، پژوهشگران و علاقه‌مندان به آینده.</p>
+          </div>
+        </div>
+
+        <div class="card-grid" id="pillars-grid" style="margin-bottom: var(--space-xl);"></div>
+
+        <div class="community-split">
+          <div class="glass-card tone-violet-pink">
+            <h3 class="card-title" data-i18n="ideaFormTitle">ثبت پرسش یا ایده علمی</h3>
+            <p class="card-desc" data-i18n="ideaFormDesc">ایده، فرضیه یا پرسش علمی خود را ثبت کنید تا در دفترچه پژوهش شخصی شما بماند.</p>
+            <div style="margin-bottom: var(--space-md);">
+              <label for="idea-topic-select" class="field-label" data-i18n="ideaTopicLabel">حوزه موضوعی</label>
+              <select id="idea-topic-select" class="styled-select">
+                <option value="physics" data-i18n="labPhysics">فیزیک</option>
+                <option value="chemistry" data-i18n="labChemistry">شیمی</option>
+                <option value="biology" data-i18n="labBiology">زیست‌شناسی</option>
+                <option value="math" data-i18n="labMath">ریاضیات</option>
+                <option value="astronomy" data-i18n="labAstronomy">نجوم</option>
+                <option value="cs" data-i18n="labCS">علوم کامپیوتر</option>
+              </select>
+            </div>
+            <div style="margin-bottom: var(--space-md);">
+              <label for="idea-text-input" class="field-label" data-i18n="ideaTextLabel">متن پرسش یا ایده</label>
+              <textarea id="idea-text-input" rows="3" class="styled-input"></textarea>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="submitIdea()">
+              <i data-lucide="send" width="16" height="16" aria-hidden="true"></i>
+              <span data-i18n="ideaSubmitBtn">افزودن به تالار ایده‌ها</span>
+            </button>
+            <div id="idea-feedback" class="inline-feedback"></div>
+          </div>
+
+          <div class="glass-card tone-cyan-violet">
+            <h3 class="card-title" data-i18n="ideaBoardTitle">تالار ایده‌ها و پرسش‌های ثبت‌شده</h3>
+            <div id="ideas-board" class="ideas-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Account Management -->
+      <section id="account" aria-labelledby="account-heading">
+        <div class="section-header">
+          <div>
+            <p class="kicker" data-i18n="accountKicker">پنل کاربری و ذخیره دستاوردها</p>
+            <h2 id="account-heading" class="section-title" data-i18n="accountTitle">مدیریت حساب کاربری</h2>
+            <p class="section-lede" data-i18n="accountLede">پروفایل پژوهشی، دوره‌های انتخاب‌شده، آزمایش‌های ذخیره‌شده و مقالات نشان‌شده خود را مدیریت کنید.</p>
+          </div>
+        </div>
+
+        <div id="account-logged-out" class="glass-card tone-pink-gold">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg);">
+            <div>
+              <h3 class="card-title" data-i18n="guestTitle">هنوز با ایمیل وارد حساب کاربری خود نشده‌اید</h3>
+              <p class="card-desc" style="margin-bottom: 0;" data-i18n="guestDesc">برای همگام‌سازی دوره‌ها، تنظیمات آزمایشگاه و مدیریت پروفایل خود وارد شوید یا حساب تازه بسازید.</p>
+            </div>
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary" onclick="openAuthModal('login')">
+                <i data-lucide="log-in" width="16" height="16" aria-hidden="true"></i>
+                <span data-i18n="btnLogin">ورود با ایمیل</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="openAuthModal('signup')">
+                <i data-lucide="user-plus" width="16" height="16" aria-hidden="true"></i>
+                <span data-i18n="btnSignup">ساخت حساب جدید</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="account-logged-in" class="account-grid" style="display: none;">
+          <div class="glass-card tone-pink-cyan">
+            <h3 class="card-title" data-i18n="profileTitle">اطلاعات پروفایل</h3>
+            <div style="margin-bottom: var(--space-md);">
+              <label for="profile-name" class="field-label" data-i18n="labelFullName">نام و نام خانوادگی</label>
+              <input type="text" id="profile-name" class="styled-input">
+            </div>
+            <div style="margin-bottom: var(--space-md);">
+              <label for="profile-email" class="field-label" data-i18n="labelEmail">نشانی ایمیل</label>
+              <input type="email" id="profile-email" class="styled-input" dir="ltr">
+            </div>
+            <div style="margin-bottom: var(--space-md);">
+              <label for="profile-track" class="field-label" data-i18n="labelTrack">مسیر یادگیری اصلی</label>
+              <select id="profile-track" class="styled-select">
+                <option value="physics" data-i18n="labPhysics">فیزیک</option>
+                <option value="math" data-i18n="labMath">ریاضیات</option>
+                <option value="chemistry" data-i18n="labChemistry">شیمی</option>
+                <option value="biology" data-i18n="labBiology">زیست‌شناسی</option>
+                <option value="astronomy" data-i18n="labAstronomy">نجوم</option>
+                <option value="cs" data-i18n="labCS">علوم کامپیوتر</option>
+              </select>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveProfileChanges()">
+                <i data-lucide="save" width="14" height="14" aria-hidden="true"></i>
+                <span data-i18n="btnSaveProfile">ذخیره تغییرات پروفایل</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="exportAccountData()">
+                <i data-lucide="download" width="14" height="14" aria-hidden="true"></i>
+                <span data-i18n="btnExportData">خروجی فایل اطلاعات</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-logout" onclick="handleLogoutClick(this)">
+                <i data-lucide="log-out" width="14" height="14" aria-hidden="true"></i>
+                <span data-i18n="btnLogout">خروج از حساب</span>
+              </button>
+            </div>
+            <div id="profile-feedback" class="inline-feedback"></div>
+          </div>
+
+          <div class="glass-card tone-cyan-violet">
+            <h3 class="card-title" data-i18n="savedHubTitle">دوره‌ها و آزمایش‌های ذخیره‌شده</h3>
+            <p class="mono-label" data-i18n="enrolledSub">دوره‌های آکادمی</p>
+            <div id="account-enrolled-list" class="saved-list" style="margin-bottom: var(--space-lg);"></div>
+
+            <p class="mono-label" data-i18n="snapshotsSub">نتایج و تنظیمات آزمایشگاه</p>
+            <div id="account-snapshots-list" class="saved-list" style="margin-bottom: var(--space-lg);"></div>
+
+            <p class="mono-label" data-i18n="bookmarksSub">پرونده‌های نشان‌شده رسانه</p>
+            <div id="account-bookmarks-list" class="saved-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div data-i18n="footerCopy">فراسو | فراتر از دانسته‌ها — پلتفرم علمی، آموزشی و رسانه تحلیلی</div>
+      <div class="mono-label">FARASOO RESEARCH PORTAL</div>
+    </footer>
+  </div>
+
+  <!-- Email Login / Signup Modal -->
+  <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="glass-card tone-pink-cyan modal-dialog">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+        <h2 id="auth-modal-title" class="card-title" style="margin: 0;" data-i18n="authModalTitle">حساب کاربری فراسو</h2>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeAuthModal()" aria-label="بستن">
+          <i data-lucide="x" width="16" height="16" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" id="tab-auth-login" class="btn btn-secondary btn-sm" onclick="switchAuthMode('login')" data-i18n="tabLogin">ورود با ایمیل</button>
+        <button type="button" id="tab-auth-signup" class="btn btn-ghost btn-sm" onclick="switchAuthMode('signup')" data-i18n="tabSignup">عضویت جدید</button>
+      </div>
+
+      <form id="auth-form" onsubmit="submitAuthForm(event)">
+        <div id="auth-name-wrap" style="margin-bottom: var(--space-md); display: none;">
+          <label for="auth-name" class="field-label" data-i18n="labelFullName">نام و نام خانوادگی</label>
+          <input type="text" id="auth-name" class="styled-input">
+        </div>
+        <div style="margin-bottom: var(--space-md);">
+          <label for="auth-email" class="field-label" data-i18n="labelEmail">نشانی ایمیل</label>
+          <input type="email" id="auth-email" class="styled-input" dir="ltr" required>
+        </div>
+        <div style="margin-bottom: var(--space-lg);">
+          <label for="auth-password" class="field-label" data-i18n="labelPassword">رمز عبور (حداقل ۶ کاراکتر)</label>
+          <input type="password" id="auth-password" class="styled-input" dir="ltr" required>
+        </div>
+        <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="width: 100%;">
+          <span id="auth-submit-label" data-i18n="btnSubmitLogin">ورود به فراسو</span>
+        </button>
+        <div id="auth-feedback" class="inline-feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. BILINGUAL DICTIONARY & DOMAIN DATA (backtick literals only)
+    // =========================================================================
+    const I18N = {
+      fa: {
+        docTitle: `فراسو | فراتر از دانسته‌ها — پلتفرم علمی، آموزشی و آزمایشگاه مجازی`,
+        brandName: `فراسو | FARASOO`,
+        brandSub: `فراتر از دانسته‌ها — دانش، فراتر از مرزها`,
+        navAcademy: `آکادمی فراسو`,
+        navLabs: `آزمایشگاه مجازی`,
+        navMedia: `رسانه فراسو`,
+        navCommunity: `ذهن‌های پرسشگر`,
+        navAccount: `حساب کاربری`,
+        authButton: `ورود / عضویت`,
+        heroKicker: `دانش، فراتر از مرزها`,
+        heroTitle: `آینده را از فراسو ببین.`,
+        heroLead: `فراسو یک پلتفرم علمی، خبری و آموزشی برای کشف ایده‌ها، یادگیری عمیق و دنبال‌کردن تازه‌ترین اتفاقات دنیای علم و فناوری است.`,
+        pillarScience: `علم و فناوری`,
+        pillarSmart: `یادگیری هوشمند`,
+        pillarGlobal: `نگاه جهانی`,
+        ctaAcademy: `ورود به آکادمی`,
+        ctaLabs: `آزمایشگاه مجازی`,
+        ctaNews: `تازه‌های فراسو`,
+        asideKicker: `فضای شبیه‌سازی سه‌بعدی`,
+        asideTitle: `اقلیم یادگیری تعاملی فراسو`,
+        asideDesc: `تجربه محیطی پویا با ذرات برفی سه‌بعدی و گرادیان‌های نئونی که با حرکت نشانگر شما همگام می‌شوند.`,
+        statLabs: `آزمایشگاه فعال`,
+        statCourses: `رشته‌های آکادمی`,
+        statEnrolled: `دوره‌های من`,
+        statSaved: `آزمایش‌های ذخیره`,
+        snowControlLabel: `تنظیم ذرات برفی سه‌بعدی`,
+        snowLow: `تراکم: ملایم`,
+        snowMedium: `تراکم: متعادل`,
+        snowHigh: `تراکم: انبوه`,
+        snowPause: `توقف حرکت`,
+        snowResume: `ادامه حرکت`,
+        academyKicker: `آموزش ساختارمند و پویا`,
+        academyTitle: `آکادمی فراسو`,
+        academyLede: `یادگیری را به تجربه‌ای پویا تبدیل کن.`,
+        labsKicker: `آزمایش، مشاهده و کشف مستقیم`,
+        labsTitle: `آزمایشگاه مجازی فراسو`,
+        labsLede: `فضایی برای تجربه، پرسش و آزمودن ایده‌های علمی در شش شاخه بنیادین دانش.`,
+        labPhysics: `فیزیک`,
+        labChemistry: `شیمی`,
+        labBiology: `زیست‌شناسی`,
+        labMath: `ریاضیات`,
+        labAstronomy: `نجوم`,
+        labCS: `علوم کامپیوتر`,
+        labReset: `بازنشانی`,
+        labParamsTitle: `متغیرهای آزمایش`,
+        labNoteLabel: `یادداشت علمی شما از این آزمایش`,
+        labNotePlaceholder: `مشاهده خود را یادداشت کنید…`,
+        labSaveBtn: `ذخیره آزمایش در حساب کاربری`,
+        mediaKicker: `پرونده‌ها و روایت‌های تحلیلی`,
+        mediaTitle: `رسانه فراسو`,
+        mediaLede: `نگاهی کنجکاو به اتفاقات علم، فناوری و جهان.`,
+        communityKicker: `یک خانه دیجیتال برای آینده`,
+        communityTitle: `فراسو، برای ذهن‌های پرسشگر`,
+        communityLede: `یک خانه دیجیتال برای دانش‌آموزان، پژوهشگران و علاقه‌مندان به آینده.`,
+        ideaFormTitle: `ثبت پرسش یا ایده علمی`,
+        ideaFormDesc: `ایده، فرضیه یا پرسش علمی خود را ثبت کنید تا در دفترچه پژوهش شخصی شما بماند.`,
+        ideaTopicLabel: `حوزه موضوعی`,
+        ideaTextLabel: `متن پرسش یا ایده`,
+        ideaSubmitBtn: `افزودن به تالار ایده‌ها`,
+        ideaBoardTitle: `تالار ایده‌ها و پرسش‌های ثبت‌شده`,
+        accountKicker: `پنل کاربری و ذخیره دستاوردها`,
+        accountTitle: `مدیریت حساب کاربری`,
+        accountLede: `پروفایل پژوهشی، دوره‌های انتخاب‌شده، آزمایش‌های ذخیره‌شده و مقالات نشان‌شده خود را مدیریت کنید.`,
+        guestTitle: `هنوز با ایمیل وارد حساب کاربری خود نشده‌اید`,
+        guestDesc: `برای همگام‌سازی دوره‌ها، تنظیمات آزمایشگاه و مدیریت پروفایل خود وارد شوید یا حساب تازه بسازید.`,
+        btnLogin: `ورود با ایمیل`,
+        btnSignup: `ساخت حساب جدید`,
+        profileTitle: `اطلاعات پروفایل`,
+        labelFullName: `نام و نام خانوادگی`,
+        labelEmail: `نشانی ایمیل`,
+        labelTrack: `مسیر یادگیری اصلی`,
+        labelPassword: `رمز عبور (حداقل ۶ کاراکتر)`,
+        btnSaveProfile: `ذخیره تغییرات پروفایل`,
+        btnExportData: `خروجی فایل اطلاعات`,
+        btnLogout: `خروج از حساب`,
+        btnLogoutConfirm: `برای خروج دوباره کلیک کنید`,
+        savedHubTitle: `دوره‌ها و آزمایش‌های ذخیره‌شده`,
+        enrolledSub: `دوره‌های آکادمی`,
+        snapshotsSub: `نتایج و تنظیمات آزمایشگاه`,
+        bookmarksSub: `پرونده‌های نشان‌شده رسانه`,
+        footerCopy: `فراسو | فراتر از دانسته‌ها — پلتفرم علمی، آموزشی و رسانه تحلیلی`,
+        authModalTitle: `حساب کاربری فراسو`,
+        tabLogin: `ورود با ایمیل`,
+        tabSignup: `عضویت جدید`,
+        btnSubmitLogin: `ورود به فراسو`,
+        btnSubmitSignup: `ساخت حساب کاربری`,
+        emptyEnrolled: `هنوز در هیچ دوره‌ای ثبت‌نام نکرده‌اید. از بخش آکادمی فراسو یک مسیر را انتخاب کنید.`,
+        emptySnapshots: `هنوز آزمایشی ذخیره نشده است. آزمایشگاه مجازی را تنظیم کرده و ذخیره کنید.`,
+        emptyBookmarks: `هنوز پرونده‌ای نشان نکرده‌اید. از رسانه فراسو مقالات دلخواه را نشان کنید.`,
+        emptyIdeas: `هنوز پرسشی ثبت نشده است. نخستین پرسش یا فرضیه علمی خود را بنویسید.`,
+        enrollBtn: `ثبت‌نام در دوره`,
+        enrolledBtn: `ثبت‌نام شده — لغو`,
+        syllabusToggle: `سرفصل‌ها و مسیر یادگیری`,
+        readArticleBtn: `مطالعه تحلیل کامل`,
+        hideArticleBtn: `بستن متن کامل`,
+        bookmarkBtn: `نشان‌کردن پرونده`,
+        bookmarkedBtn: `نشان‌شده`,
+        loadLabBtn: `بارگذاری در آزمایشگاه`,
+        removeBtn: `حذف`
+      },
+      en: {
+        docTitle: `Farasoo | Beyond the Known — Science, Academy & Virtual Labs`,
+        brandName: `FARASOO | فراسو`,
+        brandSub: `Beyond the Known — Knowledge Beyond Boundaries`,
+        navAcademy: `Academy`,
+        navLabs: `Virtual Labs`,
+        navMedia: `Media`,
+        navCommunity: `Curious Minds`,
+        navAccount: `Account`,
+        authButton: `Sign In / Join`,
+        heroKicker: `Knowledge, Beyond Boundaries`,
+        heroTitle: `See the Future from Farasoo.`,
+        heroLead: `Farasoo is a scientific, editorial, and educational platform for discovering ideas, deep learning, and following breakthroughs in science and technology.`,
+        pillarScience: `Science & Tech`,
+        pillarSmart: `Smart Learning`,
+        pillarGlobal: `Global Perspective`,
+        ctaAcademy: `Enter Academy`,
+        ctaLabs: `Virtual Labs`,
+        ctaNews: `Latest Insights`,
+        asideKicker: `3D Simulation Space`,
+        asideTitle: `Interactive Learning Atmosphere`,
+        asideDesc: `A responsive 3D snowfall particle field with dual-tone neon gradients reacting smoothly to your pointer.`,
+        statLabs: `Active Labs`,
+        statCourses: `Academy Tracks`,
+        statEnrolled: `My Courses`,
+        statSaved: `Saved Labs`,
+        snowControlLabel: `3D Snowfall Controls`,
+        snowLow: `Density: Light`,
+        snowMedium: `Density: Balanced`,
+        snowHigh: `Density: Dense`,
+        snowPause: `Pause Motion`,
+        snowResume: `Resume Motion`,
+        academyKicker: `Structured & Dynamic Education`,
+        academyTitle: `Farasoo Academy`,
+        academyLede: `Transform learning into a dynamic, hands-on experience.`,
+        labsKicker: `Experiment, Observe & Test Directly`,
+        labsTitle: `Farasoo Virtual Labs`,
+        labsLede: `A space to experiment, question, and test scientific ideas across six core disciplines.`,
+        labPhysics: `Physics`,
+        labChemistry: `Chemistry`,
+        labBiology: `Biology`,
+        labMath: `Mathematics`,
+        labAstronomy: `Astronomy`,
+        labCS: `Computer Science`,
+        labReset: `Reset`,
+        labParamsTitle: `Experiment Parameters`,
+        labNoteLabel: `Your scientific observation note`,
+        labNotePlaceholder: `Write your observation…`,
+        labSaveBtn: `Save Experiment to Account`,
+        mediaKicker: `Analytical Dossiers & Narratives`,
+        mediaTitle: `Farasoo Media`,
+        mediaLede: `A curious lens on developments in science, technology, and the world.`,
+        communityKicker: `A Digital Home for the Future`,
+        communityTitle: `Farasoo, for Curious Minds`,
+        communityLede: `A digital home for students, researchers, and future-minded explorers.`,
+        ideaFormTitle: `Submit a Question or Hypothesis`,
+        ideaFormDesc: `Record an idea, hypothesis, or scientific question to keep in your research notebook.`,
+        ideaTopicLabel: `Discipline`,
+        ideaTextLabel: `Question or Idea`,
+        ideaSubmitBtn: `Post to Idea Board`,
+        ideaBoardTitle: `Recorded Ideas & Questions`,
+        accountKicker: `Research Workspace & Saved Progress`,
+        accountTitle: `Account Management`,
+        accountLede: `Manage your research profile, enrolled academy courses, saved lab snapshots, and bookmarked dossiers.`,
+        guestTitle: `You are not signed in with an email yet`,
+        guestDesc: `Sign in or create an account to synchronize your enrolled tracks, lab snapshots, and profile settings.`,
+        btnLogin: `Sign In with Email`,
+        btnSignup: `Create New Account`,
+        profileTitle: `Profile Information`,
+        labelFullName: `Full Name`,
+        labelEmail: `Email Address`,
+        labelTrack: `Primary Learning Track`,
+        labelPassword: `Password (min 6 characters)`,
+        btnSaveProfile: `Save Profile Changes`,
+        btnExportData: `Export Account Data`,
+        btnLogout: `Sign Out`,
+        btnLogoutConfirm: `Click again to sign out`,
+        savedHubTitle: `Saved Courses & Lab Snapshots`,
+        enrolledSub: `Academy Courses`,
+        snapshotsSub: `Virtual Lab Snapshots`,
+        bookmarksSub: `Bookmarked Media Dossiers`,
+        footerCopy: `Farasoo | Beyond the Known — Science, Academy & Analytical Media`,
+        authModalTitle: `Farasoo Account`,
+        tabLogin: `Email Sign In`,
+        tabSignup: `Create Account`,
+        btnSubmitLogin: `Sign In to Farasoo`,
+        btnSubmitSignup: `Create Account`,
+        emptyEnrolled: `No courses enrolled yet. Pick a discipline in Farasoo Academy above.`,
+        emptySnapshots: `No lab snapshots saved yet. Tune a virtual lab and save your parameters.`,
+        emptyBookmarks: `No media dossiers bookmarked yet. Explore Farasoo Media to bookmark articles.`,
+        emptyIdeas: `No questions posted yet. Share your first scientific question or hypothesis.`,
+        enrollBtn: `Enroll in Track`,
+        enrolledBtn: `Enrolled — Drop`,
+        syllabusToggle: `Syllabus & Learning Path`,
+        readArticleBtn: `Read Full Analysis`,
+        hideArticleBtn: `Collapse Article`,
+        bookmarkBtn: `Bookmark Dossier`,
+        bookmarkedBtn: `Bookmarked`,
+        loadLabBtn: `Load in Lab`,
+        removeBtn: `Remove`
+      }
+    };
+
+    const ACADEMY_COURSES = [
+      {
+        id: `math`,
+        symbol: `∑`,
+        tone: `tone-pink-cyan`,
+        fa: {
+          title: `ریاضی`,
+          desc: `از حل مسئله تا تفکر منطقی و مدل‌سازی.`,
+          syllabus: [
+            `منطق ریاضی، اثبات و ساختارهای گسسته`,
+            `آنالیز توابع، مشتق و مدل‌سازی تغییرات پیوسته`,
+            `جبر خطی کاربردی و هندسه تحلیلی در فضای چندبعدی`
+          ]
+        },
+        en: {
+          title: `Mathematics`,
+          desc: `From problem-solving to logical reasoning and mathematical modeling.`,
+          syllabus: [
+            `Mathematical logic, formal proofs & discrete structures`,
+            `Calculus, rates of change & continuous system modeling`,
+            `Applied linear algebra & multi-dimensional geometry`
+          ]
+        }
+      },
+      {
+        id: `physics`,
+        symbol: `⚛`,
+        tone: `tone-cyan-violet`,
+        fa: {
+          title: `فیزیک`,
+          desc: `قوانین طبیعت را عمیق‌تر کشف کن.`,
+          syllabus: [
+            `مکانیک تحلیلی، تکانه و قوانین پایستگی انرژی`,
+            `موج، نوسان و تداخل امواج الکترومغناطیسی`,
+            `مقدمه‌ای بر نسبیت و مکانیک کوانتومی`
+          ]
+        },
+        en: {
+          title: `Physics`,
+          desc: `Discover the fundamental laws of nature in greater depth.`,
+          syllabus: [
+            `Analytical mechanics, momentum & energy conservation`,
+            `Oscillations, wave interference & electromagnetism`,
+            `Foundations of relativity & quantum phenomena`
+          ]
+        }
+      },
+      {
+        id: `chemistry`,
+        symbol: `⌬`,
+        tone: `tone-pink-gold`,
+        fa: {
+          title: `شیمی و علوم`,
+          desc: `آزمایش، مشاهده و فهم جهان پیرامون.`,
+          syllabus: [
+            `ساختار اتمی، پیوندهای شیمیایی و هندسه مولکولی`,
+            `سینتیک واکنش‌ها، ترمودینامیک و تعادل شیمیایی`,
+            `زیست‌مولکول‌ها، زیست‌فناوری و روش علمی آزمایشگاهی`
+          ]
+        },
+        en: {
+          title: `Chemistry & Sciences`,
+          desc: `Experiment, observe, and understand the world around you.`,
+          syllabus: [
+            `Atomic structure, chemical bonding & molecular geometry`,
+            `Reaction kinetics, thermodynamics & chemical equilibrium`,
+            `Biomolecules, biotechnology & laboratory methodology`
+          ]
+        }
+      }
+    ];
+
+    const MEDIA_ARTICLES = [
+      {
+        id: `science-research`,
+        tone: `tone-pink-cyan`,
+        fa: {
+          category: `علم و پژوهش`,
+          readTime: `۶ دقیقه مطالعه`,
+          title: `مرزهای تازه در شناخت جهان`,
+          summary: `پرونده‌ها و روایت‌هایی برای دنبال‌کردن پرسش‌های بزرگ علمی.`,
+          body: `در دهه اخیر، هم‌افزایی میان رصدخانه‌های فضایی، شتاب‌دهنده‌های ذرات و شبیه‌سازی‌های عددی دقیق، تصویر ما از ساختار بنیادین ماده و کیهان را دگرگون کرده است. پژوهشگران فراسو در این پرونده بررسی می‌کنند که چگونه داده‌های طیفی و مدل‌های ریاضی، پرسش‌های دیرینه درباره ماده تاریک، تکامل ستارگان و منشأ حیات را به آزمایش‌های قابل اندازه‌گیری تبدیل کرده‌اند.`
+        },
+        en: {
+          category: `Science & Research`,
+          readTime: `6 min read`,
+          title: `New Frontiers in Understanding the Universe`,
+          summary: `Dossiers and narratives following the biggest open questions in science.`,
+          body: `Over the past decade, synergy between space observatories, particle accelerators, and high-precision numerical simulations has reshaped how we view matter and the cosmos. This dossier traces how spectral telemetry and mathematical models turn age-old questions on dark matter, stellar evolution, and origins of life into measurable tests.`
+        }
+      },
+      {
+        id: `technology-future`,
+        tone: `tone-cyan-violet`,
+        fa: {
+          category: `فناوری`,
+          readTime: `۵ دقیقه مطالعه`,
+          title: `فناوری چگونه آینده را می‌سازد؟`,
+          summary: `تحلیل روندها و ابزارهایی که زندگی فردا را شکل می‌دهند.`,
+          body: `از رایانش کوانتومی و حسگرهای زیست‌سازگار تا شبکه‌های یادگیری ماشینی شفاف، مرز میان نرم‌افزار و پژوهش آزمایشگاهی روزبه‌روز باریک‌تر می‌شود. در این تحلیل می‌خوانیم که چرا فهم عمیق مبانی الگوریتمی و اخلاق مهندسی، مهم‌ترین ابزار برای جهت‌دهی مسئولانه به فناوری‌های فردا است.`
+        },
+        en: {
+          category: `Technology`,
+          readTime: `5 min read`,
+          title: `How Technology Builds the Future`,
+          summary: `Analyzing the trends and tools shaping tomorrow's world.`,
+          body: `From quantum computing and biocompatible sensors to interpretable machine learning architectures, the boundary between software and laboratory research is dissolving. This analysis explores why deep algorithmic literacy and engineering ethics remain essential for steering tomorrow's tools.`
+        }
+      },
+      {
+        id: `education-path`,
+        tone: `tone-pink-gold`,
+        fa: {
+          category: `آموزش`,
+          readTime: `۴ دقیقه مطالعه`,
+          title: `یادگیری؛ یک مسیر بی‌پایان`,
+          summary: `ایده‌هایی برای یادگیری بهتر، مستقل‌تر و عمیق‌تر.`,
+          body: `یادگیری پایدار زمانی رخ می‌دهد که مفاهیم انتزاعی از صفحه کتاب به آزمایش تعاملی و تجربه شهودی متصل شوند. پژوهش‌های علوم شناختی نشان می‌دهند ترکیب پرسش‌گری فعال، بازیابی فاصله‌دار و مدل‌سازی بصری، ماندگاری دانش و توان حل مسئله را به شکل چشمگیری افزایش می‌دهد.`
+        },
+        en: {
+          category: `Education`,
+          readTime: `4 min read`,
+          title: `Learning: An Endless Path`,
+          summary: `Ideas for learning better, more independently, and more deeply.`,
+          body: `Lasting mastery emerges when abstract concepts connect directly to interactive experimentation and intuition. Cognitive science demonstrates that combining active inquiry, spaced retrieval, and visual modeling significantly strengthens problem-solving and long-term retention.`
+        }
+      }
+    ];
+
+    const COMMUNITY_PILLARS = [
+      {
+        tone: `tone-pink-cyan`,
+        icon: `book-open`,
+        fa: { title: `یادگیری`, desc: `محتوای آموزشی ساختارمند و قابل‌فهم.` },
+        en: { title: `Learning`, desc: `Structured and accessible educational content.` }
+      },
+      {
+        tone: `tone-cyan-violet`,
+        icon: `compass`,
+        fa: { title: `آگاهی`, desc: `خبرها و تحلیل‌های علمی و فناوری.` },
+        en: { title: `Awareness`, desc: `Curated news and analysis across science and technology.` }
+      },
+      {
+        tone: `tone-pink-gold`,
+        icon: `users`,
+        fa: { title: `مشارکت`, desc: `زمینه‌ای برای ساختن و به‌اشتراک‌گذاشتن ایده‌ها.` },
+        en: { title: `Participation`, desc: `A collaborative ground for building and sharing ideas.` }
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    const DEFAULT_LAB_PARAMS = {
+      physics: { gravity: 9.8, amplitude: 60, frequency: 2.2, damping: 0.08 },
+      chemistry: { temperature: 320, molecules: 42, activation: 55 },
+      biology: { growthRate: 1.4, carryingCap: 120, pressure: 0.25 },
+      math: { freqA: 3, freqB: 2, phase: 45, harmonics: 3 },
+      astronomy: { eccentricity: 0.35, starMass: 1.2, orbitRadius: 110 },
+      cs: { algorithm: `quicksort`, arraySize: 24, speed: 60 }
+    };
+
+    const appState = {
+      lang: `fa`,
+      snowDensity: `medium`,
+      snowPaused: false,
+      activeLab: `physics`,
+      labParams: JSON.parse(JSON.stringify(DEFAULT_LAB_PARAMS)),
+      user: null,
+      enrolledCourses: [],
+      savedSnapshots: [],
+      bookmarkedArticles: [],
+      ideas: []
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback if host rejects transient state
+        }
+      }
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.lang === `fa` || saved.lang === `en`) appState.lang = saved.lang;
+      if (saved.snowDensity) appState.snowDensity = saved.snowDensity;
+      if (typeof saved.snowPaused === `boolean`) appState.snowPaused = saved.snowPaused;
+      if (saved.activeLab && DEFAULT_LAB_PARAMS[saved.activeLab]) appState.activeLab = saved.activeLab;
+      if (saved.labParams && typeof saved.labParams === `object`) {
+        Object.keys(DEFAULT_LAB_PARAMS).forEach((k) => {
+          if (saved.labParams[k]) {
+            appState.labParams[k] = Object.assign({}, DEFAULT_LAB_PARAMS[k], saved.labParams[k]);
+          }
+        });
+      }
+      if (saved.user && typeof saved.user === `object`) appState.user = saved.user;
+      if (Array.isArray(saved.enrolledCourses)) appState.enrolledCourses = saved.enrolledCourses;
+      if (Array.isArray(saved.savedSnapshots)) appState.savedSnapshots = saved.savedSnapshots;
+      if (Array.isArray(saved.bookmarkedArticles)) appState.bookmarkedArticles = saved.bookmarkedArticles;
+      if (Array.isArray(saved.ideas)) appState.ideas = saved.ideas;
+    }
+
+    // =========================================================================
+    // 3. HELPER FOR READING CSS TOKENS (no hardcoded colors in JS!)
+    // =========================================================================
+    function getThemeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      return {
+        bg: cs.getPropertyValue(`--background`).trim(),
+        surfaceLow: cs.getPropertyValue(`--surface-container-low`).trim(),
+        surface: cs.getPropertyValue(`--surface-container`).trim(),
+        text: cs.getPropertyValue(`--on-surface`).trim(),
+        textMuted: cs.getPropertyValue(`--on-surface-variant`).trim(),
+        outline: cs.getPropertyValue(`--outline`).trim(),
+        outlineVar: cs.getPropertyValue(`--outline-variant`).trim(),
+        primary: cs.getPropertyValue(`--primary`).trim(),
+        secondary: cs.getPropertyValue(`--secondary`).trim(),
+        tertiary: cs.getPropertyValue(`--tertiary`).trim(),
+        violet: cs.getPropertyValue(`--data-4`).trim()
+      };
+    }
+
+    // =========================================================================
+    // 4. BILINGUAL LANGUAGE ENGINE
+    // =========================================================================
+    function t(key) {
+      const dict = I18N[appState.lang] || I18N.fa;
+      return dict[key] || key;
+    }
+
+    function setLanguage(lang) {
+      appState.lang = lang === `en` ? `en` : `fa`;
+      applyLanguage();
+      persistState();
+    }
+
+    function applyLanguage() {
+      const isFa = appState.lang === `fa`;
+      document.documentElement.lang = isFa ? `fa` : `en`;
+      document.documentElement.dir = isFa ? `rtl` : `ltr`;
+      document.title = t(`docTitle`);
+
+      const btnFa = document.getElementById(`btn-lang-fa`);
+      const btnEn = document.getElementById(`btn-lang-en`);
+      if (btnFa) btnFa.classList.toggle(`is-active`, isFa);
+      if (btnEn) btnEn.classList.toggle(`is-active`, !isFa);
+
+      document.querySelectorAll(`[data-i18n]`).forEach((el) => {
+        const key = el.getAttribute(`data-i18n`);
+        if (key && I18N[appState.lang][key]) {
+          el.textContent = I18N[appState.lang][key];
+        }
+      });
+
+      const noteInput = document.getElementById(`lab-note-input`);
+      if (noteInput) noteInput.placeholder = t(`labNotePlaceholder`);
+
+      updateSnowControlsUI();
+      renderAcademyCards();
+      renderMediaCards();
+      renderCommunityPillars();
+      renderIdeasBoard();
+      renderLabUI();
+      renderAccountUI();
+      refreshIcons();
+    }
+
+    function refreshIcons() {
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 5. 3D INTERACTIVE SNOWFALL & GRADIENT PARTICLE BACKGROUND
+    // =========================================================================
+    let particleAnimId = null;
+    const particleState = {
+      particles: [],
+      mouseX: 0,
+      mouseY: 0,
+      targetMouseX: 0,
+      targetMouseY: 0,
+      width: 1200,
+      height: 800
+    };
+
+    function getSnowCount() {
+      if (appState.snowDensity === `low`) return 75;
+      if (appState.snowDensity === `high`) return 210;
+      return 135;
+    }
+
+    function initParticles() {
+      const canvas = document.getElementById(`particle-canvas`);
+      if (!canvas) return;
+      particleState.width = window.innerWidth || 1200;
+      particleState.height = window.innerHeight || 800;
+      canvas.width = particleState.width;
+      canvas.height = particleState.height;
+
+      const count = getSnowCount();
+      particleState.particles = [];
+      for (let i = 0; i < count; i++) {
+        particleState.particles.push(createParticle(true));
+      }
+    }
+
+    function createParticle(randomY) {
+      const z = 0.2 + Math.random() * 1.4; // 3D depth factor
+      return {
+        x: (Math.random() - 0.5) * particleState.width * 1.6,
+        y: randomY ? (Math.random() - 0.5) * particleState.height * 1.4 : -particleState.height * 0.75,
+        z: z,
+        vy: 0.35 + Math.random() * 0.75,
+        driftPhase: Math.random() * Math.PI * 2,
+        driftSpeed: 0.01 + Math.random() * 0.015,
+        radius: 1.4 + Math.random() * 2.8,
+        hueIndex: Math.floor(Math.random() * 4)
+      };
+    }
+
+    function renderParticleFrame() {
+      const canvas = document.getElementById(`particle-canvas`);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const colors = getThemeColors();
+      const palette = [colors.primary, colors.secondary, colors.violet, colors.text];
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particleState.mouseX += (particleState.targetMouseX - particleState.mouseX) * 0.05;
+      particleState.mouseY += (particleState.targetMouseY - particleState.mouseY) * 0.05;
+
+      const focal = 480;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const projected = [];
+
+      for (let i = 0; i < particleState.particles.length; i++) {
+        const p = particleState.particles[i];
+        if (!appState.snowPaused) {
+          p.driftPhase += p.driftSpeed;
+          p.y += p.vy * (0.7 + p.z * 0.45);
+          p.x += Math.sin(p.driftPhase) * 0.45;
+          p.z -= 0.0008;
+          if (p.z < 0.2) p.z = 1.6;
+          if (p.y > canvas.height * 0.75) {
+            const fresh = createParticle(false);
+            p.x = fresh.x;
+            p.y = fresh.y;
+            p.z = fresh.z;
+          }
+        }
+
+        const scale = focal / (focal + p.z * 260);
+        const sx = cx + (p.x + particleState.mouseX * p.z * 48) * scale;
+        const sy = cy + (p.y + particleState.mouseY * p.z * 32) * scale;
+        const sr = Math.max(0.8, p.radius * scale * 1.4);
+        const alpha = Math.min(0.88, Math.max(0.15, (1.7 - p.z) * 0.55));
+
+        if (sx >= -40 && sx <= canvas.width + 40 && sy >= -40 && sy <= canvas.height + 40) {
+          const baseCol = palette[p.hueIndex % palette.length];
+          const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr * 3.2);
+          grad.addColorStop(0, baseCol);
+          grad.addColorStop(1, `transparent`);
+
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr * 3.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalAlpha = Math.min(1, alpha + 0.2);
+          ctx.fillStyle = colors.text;
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+
+          projected.push({ sx: sx, sy: sy, col: baseCol, alpha: alpha });
+        }
+      }
+
+      // Subtle multi-color constellation links for close particles
+      ctx.lineWidth = 0.75;
+      for (let i = 0; i < projected.length; i++) {
+        for (let j = i + 1; j < Math.min(i + 12, projected.length); j++) {
+          const dx = projected[i].sx - projected[j].sx;
+          const dy = projected[i].sy - projected[j].sy;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 85) {
+            ctx.globalAlpha = (1 - dist / 85) * 0.16;
+            ctx.strokeStyle = projected[i].col;
+            ctx.beginPath();
+            ctx.moveTo(projected[i].sx, projected[i].sy);
+            ctx.lineTo(projected[j].sx, projected[j].sy);
+            ctx.stroke();
+          }
+        }
+      }
+
+      ctx.globalAlpha = 1;
+      particleAnimId = requestAnimationFrame(renderParticleFrame);
+    }
+
+    function cycleSnowDensity() {
+      const order = [`low`, `medium`, `high`];
+      const nextIdx = (order.indexOf(appState.snowDensity) + 1) % order.length;
+      appState.snowDensity = order[nextIdx];
+      initParticles();
+      updateSnowControlsUI();
+      persistState();
+    }
+
+    function toggleSnowMotion() {
+      appState.snowPaused = !appState.snowPaused;
+      updateSnowControlsUI();
+      persistState();
+    }
+
+    function updateSnowControlsUI() {
+      const densLabel = document.getElementById(`snow-density-label`);
+      if (densLabel) {
+        if (appState.snowDensity === `low`) densLabel.textContent = t(`snowLow`);
+        else if (appState.snowDensity === `high`) densLabel.textContent = t(`snowHigh`);
+        else densLabel.textContent = t(`snowMedium`);
+      }
+      const toggleLabel = document.getElementById(`snow-toggle-label`);
+      if (toggleLabel) {
+        toggleLabel.textContent = appState.snowPaused ? t(`snowResume`) : t(`snowPause`);
+      }
+    }
+
+    // =========================================================================
+    // 6. ACADEMY, MEDIA & COMMUNITY RENDERING
+    // =========================================================================
+    function renderAcademyCards() {
+      const grid = document.getElementById(`academy-grid`);
+      if (!grid) return;
+      const lang = appState.lang;
+      grid.innerHTML = ACADEMY_COURSES.map((course) => {
+        const cData = course[lang];
+        const isEnrolled = appState.enrolledCourses.includes(course.id);
+        const syllabusItems = cData.syllabus.map((item) => `
+          <li>
+            <i data-lucide="check-circle-2" width="14" height="14" style="color: var(--secondary); flex-shrink: 0;" aria-hidden="true"></i>
+            <span>${item}</span>
+          </li>
+        `).join(``);
+
+        return `
+          <article class="glass-card academy-card ${course.tone} is-interactive">
+            <div class="academy-symbol" aria-hidden="true">${course.symbol}</div>
+            <h3 class="card-title">${cData.title}</h3>
+            <p class="card-desc">${cData.desc}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn ${isEnrolled ? `btn-secondary` : `btn-primary`} btn-sm" onclick="toggleCourseEnroll('${course.id}')">
+                <i data-lucide="${isEnrolled ? `check` : `plus`}" width="14" height="14" aria-hidden="true"></i>
+                <span>${isEnrolled ? t(`enrolledBtn`) : t(`enrollBtn`)}</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="toggleSyllabus('${course.id}')">
+                <i data-lucide="list" width="14" height="14" aria-hidden="true"></i>
+                <span>${t(`syllabusToggle`)}</span>
+              </button>
+            </div>
+            <div id="syllabus-${course.id}" class="syllabus-drawer">
+              <ul class="syllabus-list">${syllabusItems}</ul>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleSyllabus(courseId) {
+      const drawer = document.getElementById(`syllabus-${courseId}`);
+      if (drawer) drawer.classList.toggle(`is-open`);
+    }
+
+    function toggleCourseEnroll(courseId) {
+      const idx = appState.enrolledCourses.indexOf(courseId);
+      if (idx === -1) appState.enrolledCourses.push(courseId);
+      else appState.enrolledCourses.splice(idx, 1);
+      renderAcademyCards();
+      renderAccountUI();
+      refreshIcons();
+      persistState();
+    }
+
+    function renderMediaCards() {
+      const grid = document.getElementById(`media-grid`);
+      if (!grid) return;
+      const lang = appState.lang;
+      grid.innerHTML = MEDIA_ARTICLES.map((art) => {
+        const aData = art[lang];
+        const isBookmarked = appState.bookmarkedArticles.includes(art.id);
+        return `
+          <article class="glass-card ${art.tone} is-interactive">
+            <div class="media-meta">
+              <span class="badge-neon">${aData.category}</span>
+              <span class="mono-label">${aData.readTime}</span>
+            </div>
+            <h3 class="card-title">${aData.title}</h3>
+            <p class="card-desc">${aData.summary}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-read-${art.id}" onclick="toggleArticle('${art.id}')">
+                <i data-lucide="book-open-text" width="14" height="14" aria-hidden="true"></i>
+                <span>${t(`readArticleBtn`)}</span>
+              </button>
+              <button type="button" class="btn ${isBookmarked ? `btn-secondary` : `btn-ghost`} btn-sm" onclick="toggleBookmark('${art.id}')">
+                <i data-lucide="bookmark" width="14" height="14" aria-hidden="true"></i>
+                <span>${isBookmarked ? t(`bookmarkedBtn`) : t(`bookmarkBtn`)}</span>
+              </button>
+            </div>
+            <div id="article-body-${art.id}" class="article-full">
+              <p style="margin: 0;">${aData.body}</p>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleArticle(articleId) {
+      const bodyEl = document.getElementById(`article-body-${articleId}`);
+      const btnEl = document.getElementById(`btn-read-${articleId}`);
+      if (!bodyEl || !btnEl) return;
+      const opened = bodyEl.classList.toggle(`is-open`);
+      const span = btnEl.querySelector(`span`);
+      if (span) span.textContent = opened ? t(`hideArticleBtn`) : t(`readArticleBtn`);
+    }
+
+    function toggleBookmark(articleId) {
+      const idx = appState.bookmarkedArticles.indexOf(articleId);
+      if (idx === -1) appState.bookmarkedArticles.push(articleId);
+      else appState.bookmarkedArticles.splice(idx, 1);
+      renderMediaCards();
+      renderAccountUI();
+      refreshIcons();
+      persistState();
+    }
+
+    function renderCommunityPillars() {
+      const grid = document.getElementById(`pillars-grid`);
+      if (!grid) return;
+      const lang = appState.lang;
+      grid.innerHTML = COMMUNITY_PILLARS.map((p) => {
+        const d = p[lang];
+        return `
+          <div class="glass-card ${p.tone}">
+            <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <i data-lucide="${p.icon}" width="20" height="20" style="color: var(--secondary);" aria-hidden="true"></i>
+              <h3 class="card-title" style="margin: 0;">${d.title}</h3>
+            </div>
+            <p class="card-desc" style="margin: 0;">${d.desc}</p>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function submitIdea() {
+      const topicEl = document.getElementById(`idea-topic-select`);
+      const textEl = document.getElementById(`idea-text-input`);
+      const fb = document.getElementById(`idea-feedback`);
+      if (!topicEl || !textEl || !fb) return;
+
+      const text = textEl.value.trim();
+      if (text.length < 8) {
+        fb.className = `inline-feedback is-error`;
+        fb.textContent = appState.lang === `fa`
+          ? `لطفاً دست‌کم ۸ کاراکتر برای پرسش یا ایده علمی خود بنویسید.`
+          : `Please write at least 8 characters for your question or hypothesis.`;
+        return;
+      }
+
+      const authorName = appState.user ? appState.user.name : (appState.lang === `fa` ? `پژوهشگر مهمان` : `Guest Explorer`);
+      appState.ideas.unshift({
+        id: Date.now(),
+        topic: topicEl.value,
+        text: text,
+        author: authorName
+      });
+      textEl.value = ``;
+      fb.className = `inline-feedback is-success`;
+      fb.textContent = appState.lang === `fa`
+        ? `ایده شما با موفقیت در تالار ثبت شد.`
+        : `Your scientific idea was added to the board.`;
+      renderIdeasBoard();
+      refreshIcons();
+      persistState();
+    }
+
+    function renderIdeasBoard() {
+      const board = document.getElementById(`ideas-board`);
+      if (!board) return;
+      if (appState.ideas.length === 0) {
+        board.innerHTML = `<p class="card-desc" style="margin: 0;">${t(`emptyIdeas`)}</p>`;
+        return;
+      }
+      const topicNames = {
+        physics: t(`labPhysics`),
+        chemistry: t(`labChemistry`),
+        biology: t(`labBiology`),
+        math: t(`labMath`),
+        astronomy: t(`labAstronomy`),
+        cs: t(`labCS`)
+      };
+      board.innerHTML = appState.ideas.slice(0, 6).map((item) => `
+        <div class="idea-item">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+            <span class="badge-neon">${topicNames[item.topic] || item.topic}</span>
+            <span class="mono-label">${item.author}</span>
+          </div>
+          <p style="margin: 0; font-size: 0.94rem; color: var(--on-surface);">${escapeHtml(item.text)}</p>
+        </div>
+      `).join(``);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    // =========================================================================
+    // 7. SIX INTERACTIVE VIRTUAL LABS (Physics, Chem, Bio, Math, Astro, CS)
+    // =========================================================================
+    let labAnimId = null;
+    let labClock = 0;
+
+    // Runtime state for simulations
+    const simState = {
+      chemParticles: [],
+      bioCells: [],
+      bioHistory: [],
+      csArray: [],
+      csSteps: [],
+      csStepIdx: 0,
+      csPlaying: false,
+      csLastTick: 0,
+      csComparisons: 0,
+      csSwaps: 0
+    };
+
+    const LAB_META = {
+      physics: {
+        fa: {
+          title: `فیزیک — نوسان‌گر هارمونیک میرا و تحلیل انرژی`,
+          sub: `بررسی اثر گرانش، دامنه و میرایی بر دوره تناوب و تراز انرژی`,
+          controls: [
+            { key: `gravity`, label: `شتاب گرانش (m/s²)`, min: 1.6, max: 20, step: 0.2 },
+            { key: `amplitude`, label: `دامنه اولیه (px)`, min: 20, max: 110, step: 2 },
+            { key: `frequency`, label: `بسآمد زاویه‌ای (rad/s)`, min: 0.6, max: 5.0, step: 0.1 },
+            { key: `damping`, label: `ضریب میرایی`, min: 0, max: 0.25, step: 0.01 }
+          ]
+        },
+        en: {
+          title: `Physics — Damped Harmonic Wave & Energy`,
+          sub: `Inspect how gravity, amplitude, and damping govern wave oscillation`,
+          controls: [
+            { key: `gravity`, label: `Gravity (m/s²)`, min: 1.6, max: 20, step: 0.2 },
+            { key: `amplitude`, label: `Initial Amplitude (px)`, min: 20, max: 110, step: 2 },
+            { key: `frequency`, label: `Angular Frequency (rad/s)`, min: 0.6, max: 5.0, step: 0.1 },
+            { key: `damping`, label: `Damping Coefficient`, min: 0, max: 0.25, step: 0.01 }
+          ]
+        }
+      },
+      chemistry: {
+        fa: {
+          title: `شیمی — سینتیک گاز ایده‌آل و برخورد مولکولی`,
+          sub: `مشاهده توزیع سرعت مولکول‌ها بر پایه دما و انرژی فعال‌سازی`,
+          controls: [
+            { key: `temperature`, label: `دمای مطلق (K)`, min: 120, max: 700, step: 10 },
+            { key: `molecules`, label: `تعداد ذرات گازی`, min: 15, max: 85, step: 1 },
+            { key: `activation`, label: `آستانه انرژی فعال‌سازی`, min: 20, max: 95, step: 5 }
+          ]
+        },
+        en: {
+          title: `Chemistry — Ideal Gas Kinetics & Collisions`,
+          sub: `Observe molecular velocity distribution across temperature & activation energy`,
+          controls: [
+            { key: `temperature`, label: `Temperature (K)`, min: 120, max: 700, step: 10 },
+            { key: `molecules`, label: `Gas Particle Count`, min: 15, max: 85, step: 1 },
+            { key: `activation`, label: `Activation Energy Threshold`, min: 20, max: 95, step: 5 }
+          ]
+        }
+      },
+      biology: {
+        fa: {
+          title: `زیست‌شناسی — پویایی جمعیت سلولی و فشار محیطی`,
+          sub: `مدل رشد لجستیک جمعیت سلولی در برابر ظرفیت تحمل و فشار انتخاب`,
+          controls: [
+            { key: `growthRate`, label: `نرخ تکثیر (r)`, min: 0.3, max: 2.8, step: 0.1 },
+            { key: `carryingCap`, label: `ظرفیت تحمل محیط (K)`, min: 40, max: 200, step: 10 },
+            { key: `pressure`, label: `فشار محیطی / آنتی‌بیوتیک`, min: 0, max: 0.6, step: 0.02 }
+          ]
+        },
+        en: {
+          title: `Biology — Cellular Population & Selection Pressure`,
+          sub: `Logistic cellular growth under carrying capacity and environmental pressure`,
+          controls: [
+            { key: `growthRate`, label: `Growth Rate (r)`, min: 0.3, max: 2.8, step: 0.1 },
+            { key: `carryingCap`, label: `Carrying Capacity (K)`, min: 40, max: 200, step: 10 },
+            { key: `pressure`, label: `Environmental Pressure`, min: 0, max: 0.6, step: 0.02 }
+          ]
+        }
+      },
+      math: {
+        fa: {
+          title: `ریاضیات — منحنی‌های پارامتری لیساژو و هارمونیک فوریه`,
+          sub: `تحلیل نسبت بسآمد و اختلاف فاز در هندسه تحلیلی موج`,
+          controls: [
+            { key: `freqA`, label: `بسآمد محور افقی (a)`, min: 1, max: 9, step: 1 },
+            { key: `freqB`, label: `بسآمد محور عمودی (b)`, min: 1, max: 9, step: 1 },
+            { key: `phase`, label: `اختلاف فاز (درجه)`, min: 0, max: 180, step: 5 },
+            { key: `harmonics`, label: `تعداد هارمونیک‌های ترکیبی`, min: 1, max: 6, step: 1 }
+          ]
+        },
+        en: {
+          title: `Mathematics — Lissajous Curves & Fourier Harmonics`,
+          sub: `Explore frequency ratios and phase shifts in parametric wave geometry`,
+          controls: [
+            { key: `freqA`, label: `Horizontal Frequency (a)`, min: 1, max: 9, step: 1 },
+            { key: `freqB`, label: `Vertical Frequency (b)`, min: 1, max: 9, step: 1 },
+            { key: `phase`, label: `Phase Shift (deg)`, min: 0, max: 180, step: 5 },
+            { key: `harmonics`, label: `Fourier Harmonics`, min: 1, max: 6, step: 1 }
+          ]
+        }
+      },
+      astronomy: {
+        fa: {
+          title: `نجوم — مکانیک مداری کپلر و گذر سیاره‌ای`,
+          sub: `شبیه‌سازی مدار بیضوی سیاره به دور ستاره و قانون دوم کپلر`,
+          controls: [
+            { key: `eccentricity`, label: `خروج از مرکز مدار (e)`, min: 0, max: 0.72, step: 0.02 },
+            { key: `starMass`, label: `جرم ستاره مرکزی (M☉)`, min: 0.4, max: 3.0, step: 0.1 },
+            { key: `orbitRadius`, label: `نیم‌قطر بزرگ مدار (AU × 100)`, min: 65, max: 145, step: 5 }
+          ]
+        },
+        en: {
+          title: `Astronomy — Keplerian Orbits & Exoplanet Mechanics`,
+          sub: `Simulate elliptical planetary orbits and Kepler's second law sweep`,
+          controls: [
+            { key: `eccentricity`, label: `Orbital Eccentricity (e)`, min: 0, max: 0.72, step: 0.02 },
+            { key: `starMass`, label: `Central Star Mass (M☉)`, min: 0.4, max: 3.0, step: 0.1 },
+            { key: `orbitRadius`, label: `Semi-Major Axis (AU × 100)`, min: 65, max: 145, step: 5 }
+          ]
+        }
+      },
+      cs: {
+        fa: {
+          title: `علوم کامپیوتر — تحلیل بصری الگوریتم‌های مرتب‌سازی`,
+          sub: `مقایسه گام‌به‌گام پیچیدگی زمانی، تعداد مقایسه‌ها و جابه‌جایی‌ها`,
+          controls: [
+            { key: `arraySize`, label: `اندازه آرایه ورودی (N)`, min: 10, max: 44, step: 2 },
+            { key: `speed`, label: `سرعت اجرا (فریم)`, min: 15, max: 100, step: 5 }
+          ]
+        },
+        en: {
+          title: `Computer Science — Sorting Algorithm Visualizer`,
+          sub: `Step-by-step comparison of time complexity, swaps, and comparisons`,
+          controls: [
+            { key: `arraySize`, label: `Array Size (N)`, min: 10, max: 44, step: 2 },
+            { key: `speed`, label: `Execution Speed`, min: 15, max: 100, step: 5 }
+          ]
+        }
+      }
+    };
+
+    function selectLab(labKey) {
+      if (!LAB_META[labKey]) return;
+      appState.activeLab = labKey;
+      document.querySelectorAll(`.lab-tab`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.getAttribute(`data-lab`) === labKey);
+      });
+      labClock = 0;
+      if (labKey === `chemistry`) initChemParticles();
+      if (labKey === `biology`) initBioSim();
+      if (labKey === `cs`) initCsSorting();
+      renderLabUI();
+      persistState();
+    }
+
+    function resetCurrentLab() {
+      const lab = appState.activeLab;
+      appState.labParams[lab] = Object.assign({}, DEFAULT_LAB_PARAMS[lab]);
+      labClock = 0;
+      if (lab === `chemistry`) initChemParticles();
+      if (lab === `biology`) initBioSim();
+      if (lab === `cs`) initCsSorting();
+      renderLabUI();
+      persistState();
+    }
+
+    function updateLabParam(key, rawVal) {
+      const lab = appState.activeLab;
+      const val = key === `algorithm` ? rawVal : parseFloat(rawVal);
+      appState.labParams[lab][key] = val;
+
+      const badge = document.getElementById(`badge-param-${key}`);
+      if (badge) badge.textContent = val;
+
+      if (lab === `chemistry` && key === `molecules`) initChemParticles();
+      if (lab === `biology`) initBioSim();
+      if (lab === `cs` && (key === `arraySize` || key === `algorithm`)) initCsSorting();
+      updateLabHud();
+      persistState();
+    }
+
+    function renderLabUI() {
+      const lab = appState.activeLab;
+      const meta = LAB_META[lab][appState.lang];
+      const titleEl = document.getElementById(`lab-active-title`);
+      const subEl = document.getElementById(`lab-active-subtitle`);
+      const bodyEl = document.getElementById(`lab-controls-body`);
+      if (!titleEl || !subEl || !bodyEl) return;
+
+      titleEl.textContent = meta.title;
+      subEl.textContent = meta.sub;
+
+      const params = appState.labParams[lab];
+      let extraHtml = ``;
+      if (lab === `cs`) {
+        const algoLabel = appState.lang === `fa` ? `انتخاب الگوریتم` : `Algorithm`;
+        const runLabel = appState.lang === `fa` ? `شروع / توقف اجرا` : `Run / Pause Sort`;
+        const shuffleLabel = appState.lang === `fa` ? `آرایه تصادفی جدید` : `Shuffle New Array`;
+        extraHtml = `
+          <div class="control-group">
+            <label for="cs-algo-select" class="field-label">${algoLabel}</label>
+            <select id="cs-algo-select" class="styled-select" onchange="updateLabParam('algorithm', this.value)">
+              <option value="quicksort" ${params.algorithm === `quicksort` ? `selected` : ``}>QuickSort — O(n log n)</option>
+              <option value="bubblesort" ${params.algorithm === `bubblesort` ? `selected` : ``}>BubbleSort — O(n²)</option>
+              <option value="insertionsort" ${params.algorithm === `insertionsort` ? `selected` : ``}>InsertionSort — O(n²)</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: var(--space-sm); margin-bottom: var(--space-md); flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCsPlay()">
+              <i data-lucide="play" width="14" height="14" aria-hidden="true"></i>
+              <span>${runLabel}</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="initCsSorting()">
+              <i data-lucide="shuffle" width="14" height="14" aria-hidden="true"></i>
+              <span>${shuffleLabel}</span>
+            </button>
+          </div>
+        `;
+      }
+
+      bodyEl.innerHTML = extraHtml + meta.controls.map((c) => `
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="slider-${c.key}">${c.label}</label>
+            <span id="badge-param-${c.key}" class="control-val-badge mono-num">${params[c.key]}</span>
+          </div>
+          <input type="range" id="slider-${c.key}" min="${c.min}" max="${c.max}" step="${c.step}" value="${params[c.key]}" oninput="updateLabParam('${c.key}', this.value)">
+        </div>
+      `).join(``);
+
+      updateLabHud();
+      refreshIcons();
+    }
+
+    function updateLabHud() {
+      const hud = document.getElementById(`lab-hud`);
+      if (!hud) return;
+      const lab = appState.activeLab;
+      const p = appState.labParams[lab];
+      const isFa = appState.lang === `fa`;
+      let metrics = [];
+
+      if (lab === `physics`) {
+        const period = (2 * Math.PI / Math.max(0.2, p.frequency * Math.sqrt(p.gravity / 9.8))).toFixed(2);
+        const energy = (0.5 * Math.pow(p.amplitude / 20, 2) * p.gravity).toFixed(1);
+        metrics = [
+          { label: isFa ? `دوره تناوب` : `Period`, val: `${period} s` },
+          { label: isFa ? `انرژی مکانیکی` : `Energy`, val: `${energy} J` },
+          { label: isFa ? `وضعیت میرایی` : `Regime`, val: p.damping > 0.1 ? (isFa ? `میرا` : `Damped`) : (isFa ? `پایدار` : `Steady`) }
+        ];
+      } else if (lab === `chemistry`) {
+        const vAvg = Math.round(Math.sqrt(p.temperature) * 28.5);
+        const pressure = ((p.molecules * p.temperature) / 420).toFixed(2);
+        const activeRatio = Math.min(99, Math.max(4, Math.round((p.temperature / 700) * (105 - p.activation))));
+        metrics = [
+          { label: isFa ? `سرعت میانگین` : `Mean Speed`, val: `${vAvg} m/s` },
+          { label: isFa ? `فشار نسبی` : `Pressure`, val: `${pressure} atm` },
+          { label: isFa ? `واکنش‌پذیری` : `Reactive %`, val: `${activeRatio}%` }
+        ];
+      } else if (lab === `biology`) {
+        const eqPop = Math.max(0, Math.round(p.carryingCap * (1 - p.pressure / Math.max(0.1, p.growthRate))));
+        const currentPop = simState.bioHistory.length ? Math.round(simState.bioHistory[simState.bioHistory.length - 1]) : 12;
+        metrics = [
+          { label: isFa ? `جمعیت فعلی` : `Live Cells`, val: `${currentPop}` },
+          { label: isFa ? `تعادل پیش‌بینی` : `Equilibrium`, val: `${eqPop}` },
+          { label: isFa ? `بهره رشد خالص` : `Net Growth`, val: `${(p.growthRate - p.pressure).toFixed(2)}` }
+        ];
+      } else if (lab === `math`) {
+        const ratio = `${p.freqA}:${p.freqB}`;
+        metrics = [
+          { label: isFa ? `نسبت بسآمد` : `Ratio a:b`, val: ratio },
+          { label: isFa ? `فاز (رادیان)` : `Phase (rad)`, val: `${(p.phase * Math.PI / 180).toFixed(2)}` },
+          { label: isFa ? `تقارن حلقه` : `Lobes`, val: `${p.freqA + p.freqB}` }
+        ];
+      } else if (lab === `astronomy`) {
+        const periodDays = Math.round(365 * Math.pow(p.orbitRadius / 100, 1.5) / Math.sqrt(p.starMass));
+        const maxVel = (29.8 * Math.sqrt(p.starMass * (1 + p.eccentricity) / ((p.orbitRadius / 100) * (1 - p.eccentricity)))).toFixed(1);
+        metrics = [
+          { label: isFa ? `دوره مداری` : `Orbital Period`, val: `${periodDays} d` },
+          { label: isFa ? `سرعت حضیض` : `Perihelion V`, val: `${maxVel} km/s` },
+          { label: isFa ? `خروج از مرکز` : `Eccentricity`, val: `${p.eccentricity}` }
+        ];
+      } else if (lab === `cs`) {
+        metrics = [
+          { label: isFa ? `مقایسه‌ها` : `Comparisons`, val: `${simState.csComparisons}` },
+          { label: isFa ? `جابه‌جایی‌ها` : `Swaps`, val: `${simState.csSwaps}` },
+          { label: isFa ? `گام الگوریتم` : `Step`, val: `${simState.csStepIdx}/${simState.csSteps.length}` }
+        ];
+      }
+
+      hud.innerHTML = metrics.map((m) => `
+        <div class="hud-metric">
+          <div class="mono-label">${m.label}</div>
+          <div class="hud-metric-val mono-num">${m.val}</div>
+        </div>
+      `).join(``);
+    }
+
+    // Lab initializers
+    function initChemParticles() {
+      const p = appState.labParams.chemistry;
+      simState.chemParticles = [];
+      for (let i = 0; i < p.molecules; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speedScale = Math.sqrt(p.temperature / 300) * (1.2 + Math.random() * 1.4);
+        simState.chemParticles.push({
+          x: 30 + Math.random() * 540,
+          y: 30 + Math.random() * 300,
+          vx: Math.cos(angle) * speedScale,
+          vy: Math.sin(angle) * speedScale,
+          r: 5 + Math.random() * 3
+        });
+      }
+    }
+
+    function initBioSim() {
+      const p = appState.labParams.biology;
+      simState.bioHistory = [12];
+      let pop = 12;
+      for (let step = 0; step < 90; step++) {
+        const dt = 0.08;
+        const dP = p.growthRate * pop * (1 - pop / p.carryingCap) - p.pressure * pop;
+        pop = Math.max(1, pop + dP * dt * 2.5);
+        simState.bioHistory.push(pop);
+      }
+      simState.bioCells = [];
+      const count = Math.min(85, Math.round(pop * 0.5));
+      for (let i = 0; i < count; i++) {
+        simState.bioCells.push({
+          x: 30 + Math.random() * 260,
+          y: 40 + Math.random() * 280,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: (Math.random() - 0.5) * 0.6,
+          r: 6 + Math.random() * 7
+        });
+      }
+      updateLabHud();
+    }
+
+    function initCsSorting() {
+      const p = appState.labParams.cs;
+      const n = p.arraySize;
+      const arr = [];
+      for (let i = 0; i < n; i++) {
+        arr.push(12 + Math.floor(Math.random() * 88));
+      }
+      simState.csArray = arr.slice();
+      simState.csSteps = [];
+      simState.csStepIdx = 0;
+      simState.csComparisons = 0;
+      simState.csSwaps = 0;
+      simState.csPlaying = true;
+
+      const work = arr.slice();
+      if (p.algorithm === `bubblesort`) {
+        for (let i = 0; i < work.length; i++) {
+          for (let j = 0; j < work.length - i - 1; j++) {
+            simState.csSteps.push({ arr: work.slice(), a: j, b: j + 1, swap: false });
+            if (work[j] > work[j + 1]) {
+              const tmp = work[j];
+              work[j] = work[j + 1];
+              work[j + 1] = tmp;
+              simState.csSteps.push({ arr: work.slice(), a: j, b: j + 1, swap: true });
+            }
+          }
+        }
+      } else if (p.algorithm === `insertionsort`) {
+        for (let i = 1; i < work.length; i++) {
+          let j = i;
+          while (j > 0) {
+            simState.csSteps.push({ arr: work.slice(), a: j - 1, b: j, swap: false });
+            if (work[j - 1] > work[j]) {
+              const tmp = work[j];
+              work[j] = work[j - 1];
+              work[j - 1] = tmp;
+              simState.csSteps.push({ arr: work.slice(), a: j - 1, b: j, swap: true });
+              j--;
+            } else break;
+          }
+        }
+      } else {
+        // QuickSort recorder
+        function qs(lo, hi) {
+          if (lo >= hi) return;
+          const pivot = work[hi];
+          let i = lo;
+          for (let j = lo; j < hi; j++) {
+            simState.csSteps.push({ arr: work.slice(), a: j, b: hi, swap: false });
+            if (work[j] < pivot) {
+              const tmp = work[i];
+              work[i] = work[j];
+              work[j] = tmp;
+              simState.csSteps.push({ arr: work.slice(), a: i, b: j, swap: true });
+              i++;
+            }
+          }
+          const tmp = work[i];
+          work[i] = work[hi];
+          work[hi] = tmp;
+          simState.csSteps.push({ arr: work.slice(), a: i, b: hi, swap: true });
+          qs(lo, i - 1);
+          qs(i + 1, hi);
+        }
+        qs(0, work.length - 1);
+      }
+      simState.csSteps.push({ arr: work.slice(), a: -1, b: -1, swap: false });
+      updateLabHud();
+    }
+
+    function toggleCsPlay() {
+      if (simState.csStepIdx >= simState.csSteps.length - 1) {
+        simState.csStepIdx = 0;
+        simState.csComparisons = 0;
+        simState.csSwaps = 0;
+      }
+      simState.csPlaying = !simState.csPlaying;
+    }
+
+    // Lab Canvas Render Loop
+    function renderLabFrame(timestamp) {
+      const canvas = document.getElementById(`lab-canvas`);
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && (canvas.width !== Math.floor(rect.width) || canvas.height !== 360)) {
+        canvas.width = Math.floor(rect.width);
+        canvas.height = 360;
+      }
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const W = canvas.width || 600;
+      const H = canvas.height || 360;
+      const colors = getThemeColors();
+
+      ctx.clearRect(0, 0, W, H);
+      // Subtle coordinate grid
+      ctx.strokeStyle = colors.outlineVar;
+      ctx.lineWidth = 1;
+      for (let gx = 40; gx < W; gx += 40) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      }
+      for (let gy = 40; gy < H; gy += 40) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+      }
+
+      labClock += 0.035;
+      const lab = appState.activeLab;
+
+      if (lab === `physics`) {
+        const p = appState.labParams.physics;
+        const omega = p.frequency * Math.sqrt(p.gravity / 9.8);
+        const cy = H * 0.5;
+        ctx.strokeStyle = colors.secondary;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 4) {
+          const env = Math.exp(-p.damping * (x / 180));
+          const y = cy + Math.sin(x * 0.025 * omega - labClock * omega) * p.amplitude * env;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Harmonic oscillator bob
+        const bobX = W * 0.16;
+        const bobY = cy + Math.sin(bobX * 0.025 * omega - labClock * omega) * p.amplitude;
+        ctx.strokeStyle = colors.outline;
+        ctx.beginPath(); ctx.moveTo(bobX, 24); ctx.lineTo(bobX, bobY); ctx.stroke();
+
+        ctx.fillStyle = colors.primary;
+        ctx.beginPath(); ctx.arc(bobX, bobY, 12, 0, Math.PI * 2); ctx.fill();
+      } else if (lab === `chemistry`) {
+        const p = appState.labParams.chemistry;
+        const speedMult = Math.sqrt(p.temperature / 300);
+        for (let i = 0; i < simState.chemParticles.length; i++) {
+          const m = simState.chemParticles[i];
+          m.x += m.vx * speedMult;
+          m.y += m.vy * speedMult;
+          if (m.x < m.r || m.x > W - m.r) { m.vx *= -1; m.x = Math.max(m.r, Math.min(W - m.r, m.x)); }
+          if (m.y < m.r || m.y > H - m.r) { m.vy *= -1; m.y = Math.max(m.r, Math.min(H - m.r, m.y)); }
+
+          const energy = Math.hypot(m.vx * speedMult, m.vy * speedMult) * 28;
+          const isExcited = energy > p.activation;
+          ctx.fillStyle = isExcited ? colors.primary : colors.secondary;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (lab === `biology`) {
+        // Left: animated cellular colony, Right: growth curve
+        const splitX = W * 0.48;
+        ctx.strokeStyle = colors.outline;
+        ctx.beginPath(); ctx.moveTo(splitX, 16); ctx.lineTo(splitX, H - 16); ctx.stroke();
+
+        for (let i = 0; i < simState.bioCells.length; i++) {
+          const c = simState.bioCells[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          if (c.x < 24 || c.x > splitX - 24) c.vx *= -1;
+          if (c.y < 24 || c.y > H - 24) c.vy *= -1;
+          ctx.strokeStyle = colors.secondary;
+          ctx.lineWidth = 1.6;
+          ctx.fillStyle = colors.surface;
+          ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = colors.primary;
+          ctx.beginPath(); ctx.arc(c.x, c.y, c.r * 0.35, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Population Curve
+        const hist = simState.bioHistory;
+        const maxCap = 210;
+        const gx0 = splitX + 24;
+        const gw = W - gx0 - 24;
+        ctx.strokeStyle = colors.primary;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let i = 0; i < hist.length; i++) {
+          const px = gx0 + (i / (hist.length - 1)) * gw;
+          const py = H - 30 - (hist[i] / maxCap) * (H - 60);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      } else if (lab === `math`) {
+        const p = appState.labParams.math;
+        const cx = W / 2;
+        const cy = H / 2;
+        const rx = Math.min(W * 0.36, 175);
+        const ry = Math.min(H * 0.36, 135);
+        const delta = (p.phase * Math.PI) / 180;
+
+        ctx.strokeStyle = colors.secondary;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let tStep = 0; tStep <= Math.PI * 2 + 0.04; tStep += 0.02) {
+          let xSum = 0;
+          let ySum = 0;
+          for (let h = 1; h <= p.harmonics; h++) {
+            xSum += Math.sin(p.freqA * h * tStep + delta + labClock * 0.4) / h;
+            ySum += Math.sin(p.freqB * h * tStep) / h;
+          }
+          const px = cx + xSum * rx * 0.8;
+          const py = cy + ySum * ry * 0.8;
+          if (tStep === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      } else if (lab === `astronomy`) {
+        const p = appState.labParams.astronomy;
+        const cx = W * 0.5;
+        const cy = H * 0.5;
+        const a = p.orbitRadius * (W > 450 ? 1.15 : 0.85);
+        const b = a * Math.sqrt(1 - p.eccentricity * p.eccentricity);
+        const cFocus = a * p.eccentricity;
+
+        // Orbit ellipse
+        ctx.strokeStyle = colors.outline;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, a, b, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Central Star at focus
+        const starX = cx + cFocus;
+        const starGrad = ctx.createRadialGradient(starX, cy, 2, starX, cy, 24);
+        starGrad.addColorStop(0, colors.tertiary);
+        starGrad.addColorStop(1, `transparent`);
+        ctx.fillStyle = starGrad;
+        ctx.beginPath(); ctx.arc(starX, cy, 24, 0, Math.PI * 2); ctx.fill();
+
+        // Planet position (Kepler speed modulation)
+        const angle = labClock * Math.sqrt(p.starMass) * 0.9;
+        const px = cx + a * Math.cos(angle);
+        const py = cy + b * Math.sin(angle);
+
+        ctx.strokeStyle = colors.primary;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(starX, cy); ctx.lineTo(px, py); ctx.stroke();
+
+        ctx.fillStyle = colors.secondary;
+        ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2); ctx.fill();
+      } else if (lab === `cs`) {
+        const p = appState.labParams.cs;
+        if (simState.csPlaying && timestamp - simState.csLastTick > (115 - p.speed) * 1.4) {
+          simState.csLastTick = timestamp;
+          if (simState.csStepIdx < simState.csSteps.length - 1) {
+            simState.csStepIdx++;
+            const cur = simState.csSteps[simState.csStepIdx];
+            if (cur.swap) simState.csSwaps++;
+            else if (cur.a !== -1) simState.csComparisons++;
+            updateLabHud();
+          } else {
+            simState.csPlaying = false;
+          }
+        }
+        const step = simState.csSteps[simState.csStepIdx] || { arr: simState.csArray, a: -1, b: -1 };
+        const arr = step.arr;
+        const barW = Math.max(4, (W - 40) / arr.length - 3);
+        for (let i = 0; i < arr.length; i++) {
+          const bh = (arr[i] / 100) * (H - 50);
+          const bx = 20 + i * (barW + 3);
+          const by = H - 20 - bh;
+          if (i === step.a || i === step.b) {
+            ctx.fillStyle = step.swap ? colors.primary : colors.tertiary;
+          } else {
+            ctx.fillStyle = colors.secondary;
+          }
+          ctx.fillRect(bx, by, barW, bh);
+        }
+      }
+
+      labAnimId = requestAnimationFrame(renderLabFrame);
+    }
+
+    function saveLabSnapshot() {
+      const noteEl = document.getElementById(`lab-note-input`);
+      const fb = document.getElementById(`lab-save-feedback`);
+      if (!fb) return;
+
+      const lab = appState.activeLab;
+      const note = noteEl ? noteEl.value.trim() : ``;
+      const snap = {
+        id: Date.now(),
+        lab: lab,
+        params: Object.assign({}, appState.labParams[lab]),
+        note: note || (appState.lang === `fa` ? `تنظیمات ذخیره شده` : `Saved configuration`)
+      };
+      appState.savedSnapshots.unshift(snap);
+      if (noteEl) noteEl.value = ``;
+
+      fb.className = `inline-feedback is-success`;
+      fb.textContent = appState.lang === `fa`
+        ? `نتیجه آزمایش در حساب کاربری شما ذخیره شد.`
+        : `Experiment snapshot saved to your account.`;
+      renderAccountUI();
+      refreshIcons();
+      persistState();
+    }
+
+    function loadSnapshot(snapId) {
+      const snap = appState.savedSnapshots.find((s) => s.id === snapId);
+      if (!snap) return;
+      appState.labParams[snap.lab] = Object.assign({}, DEFAULT_LAB_PARAMS[snap.lab], snap.params);
+      selectLab(snap.lab);
+      const labsSec = document.getElementById(`labs`);
+      if (labsSec) labsSec.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function deleteSnapshot(snapId) {
+      appState.savedSnapshots = appState.savedSnapshots.filter((s) => s.id !== snapId);
+      renderAccountUI();
+      refreshIcons();
+      persistState();
+    }
+
+    // =========================================================================
+    // 8. EMAIL LOGIN / SIGNUP MODAL & ACCOUNT MANAGEMENT
+    // =========================================================================
+    let currentAuthMode = `login`;
+
+    function openAuthModal(mode) {
+      switchAuthMode(mode || `login`);
+      const modal = document.getElementById(`auth-modal`);
+      if (modal) modal.classList.add(`is-open`);
+      const fb = document.getElementById(`auth-feedback`);
+      if (fb) fb.className = `inline-feedback`;
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById(`auth-modal`);
+      if (modal) modal.classList.remove(`is-open`);
+    }
+
+    function switchAuthMode(mode) {
+      currentAuthMode = mode === `signup` ? `signup` : `login`;
+      const isSignup = currentAuthMode === `signup`;
+      const nameWrap = document.getElementById(`auth-name-wrap`);
+      const tabLogin = document.getElementById(`tab-auth-login`);
+      const tabSignup = document.getElementById(`tab-auth-signup`);
+      const submitLabel = document.getElementById(`auth-submit-label`);
+
+      if (nameWrap) nameWrap.style.display = isSignup ? `block` : `none`;
+      if (tabLogin) tabLogin.className = isSignup ? `btn btn-ghost btn-sm` : `btn btn-secondary btn-sm`;
+      if (tabSignup) tabSignup.className = isSignup ? `btn btn-secondary btn-sm` : `btn btn-ghost btn-sm`;
+      if (submitLabel) submitLabel.textContent = isSignup ? t(`btnSubmitSignup`) : t(`btnSubmitLogin`);
+    }
+
+    function submitAuthForm(ev) {
+      ev.preventDefault();
+      const emailEl = document.getElementById(`auth-email`);
+      const passEl = document.getElementById(`auth-password`);
+      const nameEl = document.getElementById(`auth-name`);
+      const fb = document.getElementById(`auth-feedback`);
+      if (!emailEl || !passEl || !fb) return;
+
+      const email = emailEl.value.trim();
+      const password = passEl.value;
+      const name = nameEl ? nameEl.value.trim() : ``;
+
+      if (!email.includes(`@`) || !email.includes(`.`)) {
+        fb.className = `inline-feedback is-error`;
+        fb.textContent = appState.lang === `fa`
+          ? `لطفاً یک نشانی ایمیل معتبر وارد کنید.`
+          : `Please enter a valid email address.`;
+        return;
+      }
+      if (password.length < 6) {
+        fb.className = `inline-feedback is-error`;
+        fb.textContent = appState.lang === `fa`
+          ? `رمز عبور باید دست‌کم ۶ کاراکتر باشد.`
+          : `Password must be at least 6 characters.`;
+        return;
+      }
+      if (currentAuthMode === `signup` && name.length < 2) {
+        fb.className = `inline-feedback is-error`;
+        fb.textContent = appState.lang === `fa`
+          ? `لطفاً نام خود را وارد کنید.`
+          : `Please enter your name.`;
+        return;
+      }
+
+      const derivedName = name || email.split(`@`)[0];
+      appState.user = {
+        name: derivedName,
+        email: email,
+        track: appState.user ? appState.user.track : `physics`
+      };
+      passEl.value = ``;
+      closeAuthModal();
+      renderAccountUI();
+      refreshIcons();
+      persistState();
+    }
+
+    function saveProfileChanges() {
+      if (!appState.user) return;
+      const nameEl = document.getElementById(`profile-name`);
+      const emailEl = document.getElementById(`profile-email`);
+      const trackEl = document.getElementById(`profile-track`);
+      const fb = document.getElementById(`profile-feedback`);
+      if (!nameEl || !emailEl || !trackEl || !fb) return;
+
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
+      if (name.length < 2 || !email.includes(`@`)) {
+        fb.className = `inline-feedback is-error`;
+        fb.textContent = appState.lang === `fa`
+          ? `نام و ایمیل معتبر وارد کنید.`
+          : `Please provide a valid name and email.`;
+        return;
+      }
+
+      appState.user.name = name;
+      appState.user.email = email;
+      appState.user.track = trackEl.value;
+      fb.className = `inline-feedback is-success`;
+      fb.textContent = appState.lang === `fa`
+        ? `اطلاعات پروفایل شما با موفقیت ذخیره شد.`
+        : `Your profile changes have been saved.`;
+      renderAccountUI();
+      persistState();
+    }
+
+    function handleLogoutClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = t(`btnLogoutConfirm`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      appState.user = null;
+      renderAccountUI();
+      refreshIcons();
+      persistState();
+    }
+
+    function exportAccountData() {
+      const payload = JSON.stringify({
+        platform: `Farasoo`,
+        exportedAt: new Date().toISOString(),
+        user: appState.user,
+        enrolledCourses: appState.enrolledCourses,
+        savedSnapshots: appState.savedSnapshots,
+        bookmarkedArticles: appState.bookmarkedArticles,
+        ideas: appState.ideas
+      }, null, 2);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: payload,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `farasoo-account-export.txt`
+        });
+      }
+    }
+
+    function renderAccountUI() {
+      const loggedOutBox = document.getElementById(`account-logged-out`);
+      const loggedInBox = document.getElementById(`account-logged-in`);
+      const headerBtnLabel = document.getElementById(`header-auth-label`);
+      const headerBtn = document.getElementById(`btn-auth-header`);
+      const enrolledCount = document.getElementById(`stat-enrolled-count`);
+      const savedCount = document.getElementById(`stat-saved-count`);
+
+      if (enrolledCount) enrolledCount.textContent = String(appState.enrolledCourses.length).padStart(2, `0`);
+      if (savedCount) savedCount.textContent = String(appState.savedSnapshots.length).padStart(2, `0`);
+
+      if (appState.user) {
+        if (loggedOutBox) loggedOutBox.style.display = `none`;
+        if (loggedInBox) loggedInBox.style.display = `grid`;
+        if (headerBtnLabel) headerBtnLabel.textContent = appState.user.name;
+        if (headerBtn) headerBtn.onclick = function () {
+          const sec = document.getElementById(`account`);
+          if (sec) sec.scrollIntoView({ behavior: `smooth` });
+        };
+
+        const nameEl = document.getElementById(`profile-name`);
+        const emailEl = document.getElementById(`profile-email`);
+        const trackEl = document.getElementById(`profile-track`);
+        if (nameEl) nameEl.value = appState.user.name;
+        if (emailEl) emailEl.value = appState.user.email;
+        if (trackEl) trackEl.value = appState.user.track || `physics`;
+
+        const logoutBtn = document.getElementById(`btn-logout`);
+        if (logoutBtn) {
+          logoutBtn.dataset.armed = `false`;
+          const sp = logoutBtn.querySelector(`span`);
+          if (sp) sp.textContent = t(`btnLogout`);
+        }
+
+        // Enrolled Courses List
+        const enrolledList = document.getElementById(`account-enrolled-list`);
+        if (enrolledList) {
+          if (appState.enrolledCourses.length === 0) {
+            enrolledList.innerHTML = `<p class="card-desc" style="margin:0;">${t(`emptyEnrolled`)}</p>`;
+          } else {
+            enrolledList.innerHTML = appState.enrolledCourses.map((cid) => {
+              const cObj = ACADEMY_COURSES.find((x) => x.id === cid);
+              const title = cObj ? cObj[appState.lang].title : cid;
+              return `
+                <div class="saved-row">
+                  <span>${title}</span>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="toggleCourseEnroll('${cid}')">${t(`removeBtn`)}</button>
+                </div>
+              `;
+            }).join(``);
+          }
+        }
+
+        // Saved Lab Snapshots List
+        const snapList = document.getElementById(`account-snapshots-list`);
+        if (snapList) {
+          if (appState.savedSnapshots.length === 0) {
+            snapList.innerHTML = `<p class="card-desc" style="margin:0;">${t(`emptySnapshots`)}</p>`;
+          } else {
+            const labNames = {
+              physics: t(`labPhysics`),
+              chemistry: t(`labChemistry`),
+              biology: t(`labBiology`),
+              math: t(`labMath`),
+              astronomy: t(`labAstronomy`),
+              cs: t(`labCS`)
+            };
+            snapList.innerHTML = appState.savedSnapshots.slice(0, 6).map((s) => `
+              <div class="saved-row">
+                <div>
+                  <span class="badge-neon">${labNames[s.lab] || s.lab}</span>
+                  <span style="margin-inline-start: var(--space-sm); font-size: 0.9rem;">${escapeHtml(s.note)}</span>
+                </div>
+                <div style="display: flex; gap: var(--space-xs);">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="loadSnapshot(${s.id})">${t(`loadLabBtn`)}</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="deleteSnapshot(${s.id})">${t(`removeBtn`)}</button>
+                </div>
+              </div>
+            `).join(``);
+          }
+        }
+
+        // Bookmarked Articles List
+        const bmList = document.getElementById(`account-bookmarks-list`);
+        if (bmList) {
+          if (appState.bookmarkedArticles.length === 0) {
+            bmList.innerHTML = `<p class="card-desc" style="margin:0;">${t(`emptyBookmarks`)}</p>`;
+          } else {
+            bmList.innerHTML = appState.bookmarkedArticles.map((aid) => {
+              const aObj = MEDIA_ARTICLES.find((x) => x.id === aid);
+              const title = aObj ? aObj[appState.lang].title : aid;
+              return `
+                <div class="saved-row">
+                  <span>${title}</span>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="toggleBookmark('${aid}')">${t(`removeBtn`)}</button>
+                </div>
+              `;
+            }).join(``);
+          }
+        }
+      } else {
+        if (loggedOutBox) loggedOutBox.style.display = `block`;
+        if (loggedInBox) loggedInBox.style.display = `none`;
+        if (headerBtnLabel) headerBtnLabel.textContent = t(`authButton`);
+        if (headerBtn) headerBtn.onclick = function () { openAuthModal(`login`); };
+      }
+    }
+
+    // =========================================================================
+    // 9. BOOTSTRAP & EVENT LISTENERS
+    // =========================================================================
+    window.addEventListener(`mousemove`, function (e) {
+      particleState.targetMouseX = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
+      particleState.targetMouseY = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
+    });
+
+    window.addEventListener(`resize`, function () {
+      initParticles();
+    });
+
+    document.addEventListener(`keydown`, function (e) {
+      if (e.key === `Escape`) closeAuthModal();
+    });
+
+    (async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        } catch (err) {
+          // Proceed cleanly with defaults
+        }
+      }
+
+      const prefersReduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      if (prefersReduced) appState.snowPaused = true;
+
+      initParticles();
+      initChemParticles();
+      initBioSim();
+      initCsSorting();
+      applyLanguage();
+      selectLab(appState.activeLab);
+
+      cancelAnimationFrame(particleAnimId);
+      particleAnimId = requestAnimationFrame(renderParticleFrame);
+
+      cancelAnimationFrame(labAnimId);
+      labAnimId = requestAnimationFrame(renderLabFrame);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    })();
+  </script>
+</body>
+</html>
